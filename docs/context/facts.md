@@ -1,0 +1,12 @@
+# Confirmed facts (Anthony fills these in)
+- Owner: Anthony Martins. Phone: 514 826-5351.
+- Business email: PLACEHOLDER
+- NEQ: PLACEHOLDER
+- Hours: PLACEHOLDER
+- Show street address? PLACEHOLDER (yes/no and address)
+- Years of experience: PLACEHOLDER (old site says 8)
+- Certifications: PLACEHOLDER
+- Insurance (type and amount, if shown): PLACEHOLDER
+- Calendly URLs (FR and EN): assessment PLACEHOLDER; remote session PLACEHOLDER; on-site visit PLACEHOLDER
+- Google Business Profile URL: PLACEHOLDER. LinkedIn: PLACEHOLDER
+- Keep a home-support page? PLACEHOLDER (yes/no)

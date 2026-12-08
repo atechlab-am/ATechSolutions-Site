@@ -1,0 +1,12 @@
+# Business and positioning
+- Promise: "Votre service TI, sans l'embauche." / "Your IT department, without the hire."
+- One-line positioning (FR): TI gérées, conformité Loi 25 et cybersécurité pour les bureaux professionnels de 5 à 50 employés de la Rive-Nord, par un technicien local qui se déplace.
+- Clients: professional offices with 5 to 50 staff.
+- Sectors (exactly five): comptables; notaires et avocats; courtiers d'assurance; agences immobilières; bureaux d'ingénierie et de construction.
+- Geography: North Shore (Rive-Nord) and Laval: Saint-Eustache, Deux-Montagnes, Sainte-Marthe-sur-le-Lac, Saint-Joseph-du-Lac, Mirabel, Boisbriand, Rosemère, Laval.
+- Reasons to buy, in order: (1) Loi 25 compliance, (2) cyber insurance readiness (MFA, tested backups, endpoint protection, staff training), (3) French-first local service with on-site visits by the owner.
+- Differentiators: owner-operated (you talk to Anthony, not a call centre); plain-language monthly report; process Évaluer / Stabiliser / Gérer.
+- Main call to action everywhere: "Réserver mon bilan TI" / "Book my IT assessment". Secondary: phone.
+- Banned on the site: clinique, clinic, dentiste, dentist, médical, medical, santé/healthcare as a target, "Greater Montreal", "Grand Montréal" as a service area.
+- Out of main navigation (footer only): home support (/particuliers), field service for vendors (/fournisseurs), Tether app (external link).
+- Voice: plain, calm, concrete, first person singular for Anthony's own sections ("je"), "nous" nowhere else implies a team that doesn't exist. No jargon without a one-line explanation.
