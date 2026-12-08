@@ -1,4 +1,5 @@
 ---
+import { booking, newTab } from '../lib/booking';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LeadForm from './LeadForm.astro';
 import { business } from '../data/business';
@@ -11,6 +12,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = useUi(locale);
+const book = booking(locale);
 const c = locale === 'fr' ? frPage : enPage;
 const s = c.sheet;
 ---
@@ -51,7 +53,7 @@ const s = c.sheet;
         <button type="button" class="btn btn-primary" data-print>{c.actions.print}</button>
         <p class="text-small text-ink-muted">{c.actions.printHint}</p>
       </div>
-      <p class="no-print mt-8"><a href={routeUrl('assessment', locale)} class="btn btn-secondary">{t.cta.book}</a></p>
+      <p class="no-print mt-8"><a href={book.href} {...newTab(book.external)} class="btn btn-secondary">{t.cta.book}</a></p>
     </div>
   </section>
 </BaseLayout>

@@ -1,4 +1,5 @@
 ---
+import { booking, newTab } from '../lib/booking';
 // One template for the five sector pages. Copy per sector: src/content/{fr,en}/sectors.ts (keyed by sector id).
 // Only the plan block and the form block are shared between sectors; everything else is sector copy.
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -18,6 +19,7 @@ interface Props {
 }
 const { locale, sectorId } = Astro.props;
 const t = useUi(locale);
+const book = booking(locale);
 const sector = sectors.find((s) => s.id === sectorId)!;
 const c = (locale === 'fr' ? frPages : enPages)[sectorId as keyof typeof frPages];
 const shared = locale === 'fr' ? frShared : enShared;
@@ -32,7 +34,7 @@ const stories = testimonials
       <Icon name={sector.icon as IconName} class="text-accent" size={36} />
       <h1 class="mt-4 max-w-3xl">{c.h1}</h1>
       <p class="mt-6 max-w-2xl text-lead">{c.lead}</p>
-      <p class="mt-8"><a href="#formulaire" class="btn btn-primary">{t.cta.book}</a></p>
+      <p class="mt-8 flex flex-wrap gap-4"><a href={book.href} {...newTab(book.external)} class="btn btn-primary">{t.cta.book}</a> <a href="#formulaire" class="btn btn-secondary">{t.cta.message}</a></p>
     </div>
   </section>
 

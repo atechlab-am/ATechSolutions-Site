@@ -42,7 +42,7 @@ export const sectorPages = {
       intro: 'Each plan is priced per user. For a firm, the count is simple: the people who open client files.',
     },
     form: {
-      title: 'Book your firm’s IT assessment',
+      title: 'Write to me about your firm',
       intro: 'I come to your office ahead of the next season. Fill in the form and I will answer you personally.',
     },
   },
@@ -84,7 +84,7 @@ export const sectorPages = {
       intro: 'In a practice everyone touches files: partners, clerks, assistants. The per-user price simply follows the size of your team.',
     },
     form: {
-      title: 'Book your practice’s IT assessment',
+      title: 'Write to me about your practice',
       intro: 'I come to your office to go through access, email and files. I will answer you personally.',
     },
   },
@@ -121,7 +121,7 @@ export const sectorPages = {
       intro: 'Before you pick a plan, the free IT assessment lets me see what is in place and recommend what to fix first.',
     },
     form: {
-      title: 'Book your brokerage’s IT assessment',
+      title: 'Write to me about your brokerage',
       intro: 'I look at what is in place in your brokerage and write down my recommendations. Fill in the form and I will answer you personally.',
     },
   },
@@ -163,7 +163,7 @@ export const sectorPages = {
       intro: 'Independent agents sometimes change agencies. The per-user price simply follows the people working with you.',
     },
     form: {
-      title: 'Book your agency’s IT assessment',
+      title: 'Write to me about your agency',
       intro: 'I go through your agents’ devices, email and access. I will answer you personally.',
     },
   },
@@ -205,7 +205,7 @@ export const sectorPages = {
       intro: 'The price is per user, whether they work at the office, at home or in the trailer. Powerful workstations and the site network are sorted out during the IT assessment.',
     },
     form: {
-      title: 'Book your office’s IT assessment',
+      title: 'Write to me about your office',
       intro: 'I come to the office, and to the site if it helps. I will answer you personally.',
     },
   },

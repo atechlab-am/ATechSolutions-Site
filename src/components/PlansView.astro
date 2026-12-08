@@ -1,4 +1,5 @@
 ---
+import { booking, newTab } from '../lib/booking';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PlanCard from './PlanCard.astro';
 import CTASection from './CTASection.astro';
@@ -26,7 +27,8 @@ const values: Record<string, string | number> = {
   ...Object.fromEntries(plans.map((p) => [p.id, price(p.pricePerUserMonth)])),
 };
 
-const book = routeUrl('assessment', locale);
+const bookLink = booking(locale);
+const book = bookLink.href;
 const plansUrl = new URL(routeUrl('plans', locale), Astro.site).href;
 ---
 
@@ -51,6 +53,7 @@ const plansUrl = new URL(routeUrl('plans', locale), Astro.site).href;
               placeholderMark={t.placeholder}
               placeholderText={c.placeholderText}
               href={book}
+              external={bookLink.external}
               linkLabel={t.cta.book}
             />
           </li>
@@ -189,6 +192,6 @@ const plansUrl = new URL(routeUrl('plans', locale), Astro.site).href;
     id="cta-title"
     title={c.cta.title}
     text={c.cta.text}
-    primary={{ href: book, label: t.cta.book }}
+    primary={{ href: book, external: bookLink.external, label: t.cta.book }}
   />
 </BaseLayout>

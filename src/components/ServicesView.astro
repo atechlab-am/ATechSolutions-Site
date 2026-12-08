@@ -1,4 +1,5 @@
 ---
+import { booking, newTab } from '../lib/booking';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CTASection from './CTASection.astro';
 import { useUi, routeUrl, type Locale } from '../i18n';
@@ -10,6 +11,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = useUi(locale);
+const book = booking(locale);
 const c = locale === 'fr' ? frPage : enPage;
 ---
 
@@ -40,5 +42,5 @@ const c = locale === 'fr' ? frPage : enPage;
     </div>
   </section>
 
-  <CTASection id="cta-title" title={c.cta.title} text={c.cta.text} primary={{ href: routeUrl('assessment', locale), label: t.cta.book }} />
+  <CTASection id="cta-title" title={c.cta.title} text={c.cta.text} primary={{ href: book.href, external: book.external, label: t.cta.book }} />
 </BaseLayout>

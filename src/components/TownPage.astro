@@ -1,4 +1,5 @@
 ---
+import { booking, newTab } from '../lib/booking';
 // One template for the town pages (/region/<slug>, /en/area/<slug>). Copy per town: src/content/{fr,en}/towns.ts,
 // keyed by TownPage id. Data (travel time, local detail, which towns share the page): src/data/towns.ts.
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -19,6 +20,7 @@ interface Props {
 }
 const { locale, pageId } = Astro.props;
 const t = useUi(locale);
+const book = booking(locale);
 const page = townPages.find((p) => p.id === pageId)!;
 const c = (locale === 'fr' ? frPages : enPages)[pageId as keyof typeof frPages];
 const shared = locale === 'fr' ? frShared : enShared;
@@ -34,7 +36,7 @@ const nameOfPage = (id: string) => towns.filter((x) => x.pageId === id).map((x) 
       <h1 class="mt-4 max-w-3xl">{c.h1}</h1>
       <p class="mt-6 max-w-2xl text-lead">{c.opening}</p>
       {page.localDetail ? <p class="mt-4 max-w-2xl">{page.localDetail[locale]}</p> : <Fragment set:html={'<!-- TODO: local detail (a client type, a street or a landmark from Anthony) for ' + nameOfPage(pageId) + ' -->'} />}
-      <p class="mt-8"><a href="#formulaire" class="btn btn-primary">{t.cta.book}</a></p>
+      <p class="mt-8 flex flex-wrap gap-4"><a href={book.href} {...newTab(book.external)} class="btn btn-primary">{t.cta.book}</a> <a href="#formulaire" class="btn btn-secondary">{t.cta.message}</a></p>
     </div>
   </section>
 

@@ -17,7 +17,7 @@ export const en = {
     contact: 'Contact',
   },
   lang: { switchTo: 'Français', switchToCode: 'fr', switchLabel: 'Passer au français' },
-  cta: { book: 'Book my IT assessment', call: 'Call', callNumber: 'Call' },
+  cta: { book: 'Book my IT assessment', call: 'Call', callNumber: 'Call', message: 'Send me a message' },
   menu: { open: 'Open menu', close: 'Close menu', label: 'Menu' },
   mobileBar: { label: 'Quick actions', call: 'Call', book: 'Book' },
   footer: {
@@ -75,6 +75,7 @@ export const en = {
     thanks: {
       title: 'Thank you, I received your request.',
       text: 'I will reply personally. To save time, you can book your IT assessment right now.',
+      back: 'Back to home',
       pending: 'The booking link is coming soon.',
     },
   },

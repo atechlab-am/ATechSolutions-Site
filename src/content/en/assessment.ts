@@ -37,8 +37,8 @@ export const assessmentPage = {
     credit: 'If you sign a plan within {days} days, the price of the review is credited.',
   },
   form: {
-    title: 'Request your IT assessment',
-    intro: 'Fill in the form. I will reply personally to set a date.',
+    title: 'A question before you book? Write to me',
+    intro: 'Fill in the form and I will reply personally. To book directly, use the “Book my IT assessment” button.',
     id: 'form',
   },
 } as const;

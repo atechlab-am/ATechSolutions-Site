@@ -37,8 +37,8 @@ export const assessmentPage = {
     credit: 'Si vous signez un forfait dans les {days} jours qui suivent, le prix de la revue est crédité.',
   },
   form: {
-    title: 'Demandez votre bilan informatique',
-    intro: 'Remplissez le formulaire. Je vous réponds personnellement pour fixer une date.',
+    title: 'Une question avant de réserver ? Écrivez-moi',
+    intro: 'Remplissez le formulaire et je vous réponds personnellement. Pour réserver directement, utilisez le bouton « Réserver mon bilan informatique ».',
     id: 'formulaire',
   },
 } as const;

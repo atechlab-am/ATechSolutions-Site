@@ -1,4 +1,5 @@
 ---
+import { booking, newTab } from '../lib/booking';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CTASection from './CTASection.astro';
 import { business } from '../data/business';
@@ -14,6 +15,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = useUi(locale);
+const book = booking(locale);
 const c = locale === 'fr' ? frPage : enPage;
 const price = (id: string) => formatPrice(plans.find((p) => p.id === id)!.pricePerUserMonth, locale);
 const values = {
@@ -69,7 +71,7 @@ const jsonLd = {
     id="cta-title"
     title={c.cta.title}
     text={c.cta.text}
-    primary={{ href: routeUrl('assessment', locale), label: t.cta.book }}
+    primary={{ href: book.href, external: book.external, label: t.cta.book }}
   />
 
 </BaseLayout>
