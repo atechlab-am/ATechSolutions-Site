@@ -13,7 +13,7 @@ Bilingual (French first) marketing site for ATechSolutions, a one-person managed
 - Never invent testimonials, clients, numbers, certifications, awards or legal claims. Use a visible PLACEHOLDER marker and list it in your final summary.
 - Before you finish any task, run npm run build and npm run check:context, and fix what fails.
 - End every task with a short summary: what changed, which context files you updated, and every PLACEHOLDER or TODO left with file and line.
-- Small commits with clear messages. Work on the current branch; never push to main.
+- Small commits with clear messages. Work on the current branch; never push to main. (The GitHub workflow .github/workflows/ci.yml may merge a pull request labelled `automerge` into main after the checks pass; that is the owner's setup, not Claude's.)
 
 ## Commands
 - npm run dev / npm run build / npm run preview

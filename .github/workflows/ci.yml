@@ -1,0 +1,45 @@
+# CI for the ATechSolutions site. Cloudflare Pages deploys from main through its own Git integration, so this workflow only
+# checks the code and (optionally) merges a pull request into main once the checks pass. It never pushes to main directly.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # check:context needs the build first (check-seo reads dist/).
+      - run: npm run check:context
+
+  # Auto-merge: only for pull requests from this repository that carry the "automerge" label.
+  # GitHub merges the PR itself when the "checks" job above is green and branch protection allows it.
+  automerge:
+    needs: checks
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.labels.*.name, 'automerge')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
