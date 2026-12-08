@@ -1,4 +1,5 @@
 ---
+import { booking, newTab } from '../lib/booking';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LeadForm from './LeadForm.astro';
 import { assessment, detailedReview, detailedReviewTiers } from '../data/plans';
@@ -12,6 +13,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = useUi(locale);
+const book = booking(locale);
 const c = locale === 'fr' ? frPage : enPage;
 const deliverables = assessment.deliverables[locale];
 const tiers = detailedReviewTiers(locale);
@@ -22,7 +24,7 @@ const tiers = detailedReviewTiers(locale);
     <div class="container-page">
       <h1 class="max-w-3xl">{c.h1}</h1>
       <p class="mt-6 max-w-2xl text-lead">{c.lead}</p>
-      <p class="mt-8"><a href={`#${c.form.id}`} class="btn btn-primary">{t.cta.book}</a></p>
+      <p class="mt-8 flex flex-wrap gap-4"><a href={book.href} {...newTab(book.external)} class="btn btn-primary">{t.cta.book}</a> <a href={`#${c.form.id}`} class="btn btn-secondary">{t.cta.message}</a></p>
     </div>
   </section>
 

@@ -11,7 +11,7 @@ export const townShared = {
   response: 'Première réponse en moins de 4 heures. Visite sur place le jour ouvrable suivant.',
   plansTitle: 'Les forfaits',
   plansIntro: 'Les mêmes forfaits partout dans mon territoire, facturés par utilisateur.',
-  formTitle: 'Réservez le bilan informatique de votre bureau',
+  formTitle: 'Écrivez-moi au sujet de votre bureau',
   areaNote: 'Autres villes desservies',
 } as const;
 

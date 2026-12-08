@@ -1,4 +1,5 @@
 ---
+import { booking, newTab } from '../lib/booking';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from './Hero.astro';
 import ProofStrip from './ProofStrip.astro';
@@ -24,6 +25,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = useUi(locale);
+const book = booking(locale);
 const c = locale === 'fr' ? frHome : enHome;
 
 // Proof strip. Insurance and rating come from business.ts; the insurance item is left out while insurance is null.
@@ -53,7 +55,7 @@ const deliverables = assessment.deliverables[locale];
   <Hero
     h1={c.h1}
     lead={c.lead}
-    primary={{ href: routeUrl('assessment', locale), label: t.cta.book }}
+    primary={{ href: book.href, external: book.external, label: t.cta.book }}
     secondary={{
       href: business.phoneHref,
       label: `${t.cta.callNumber} ${business.phoneDisplay}`,
@@ -137,7 +139,7 @@ const deliverables = assessment.deliverables[locale];
     title={c.cta.title}
     text={c.cta.text}
     items={[...deliverables]}
-    primary={{ href: routeUrl('assessment', locale), label: c.cta.book }}
+    primary={{ href: book.href, external: book.external, label: c.cta.book }}
   >
     <p slot="note" class="mt-6 text-small">
       {c.cta.price} {c.cta.free}

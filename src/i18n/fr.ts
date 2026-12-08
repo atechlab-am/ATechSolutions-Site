@@ -15,7 +15,7 @@ export const fr = {
     contact: 'Contact',
   },
   lang: { switchTo: 'English', switchToCode: 'en', switchLabel: 'Switch to English' },
-  cta: { book: 'Réserver mon bilan informatique', call: 'Appeler', callNumber: 'Appeler le' },
+  cta: { book: 'Réserver mon bilan informatique', call: 'Appeler', callNumber: 'Appeler le', message: 'M’écrire un message' },
   menu: { open: 'Ouvrir le menu', close: 'Fermer le menu', label: 'Menu' },
   mobileBar: { label: 'Actions rapides', call: 'Appeler', book: 'Réserver' },
   footer: {
@@ -74,6 +74,7 @@ export const fr = {
       title: 'Merci, j’ai bien reçu votre demande.',
       text: 'Je vous réponds personnellement. Pour gagner du temps, vous pouvez réserver votre bilan informatique dès maintenant.',
       pending: 'Le lien de réservation arrive bientôt.',
+      back: 'Retour à l’accueil',
     },
   },
   seo: {

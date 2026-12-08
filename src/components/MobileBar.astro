@@ -1,4 +1,5 @@
 ---
+import { booking, newTab } from '../lib/booking';
 import { business } from '../data/business';
 import { useUi, routeUrl, type Locale } from '../i18n';
 
@@ -7,9 +8,10 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = useUi(locale);
+const book = booking(locale);
 ---
 
 <nav aria-label={t.mobileBar.label} class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 border-t border-line bg-white p-3 xl:hidden">
   <a href={business.phoneHref} class="btn btn-secondary" aria-label={`${t.cta.callNumber} ${business.phoneDisplay}`}>{t.mobileBar.call}</a>
-  <a href={routeUrl('assessment', locale)} class="btn btn-primary">{t.mobileBar.book}</a>
+  <a href={book.href} {...newTab(book.external)} class="btn btn-primary">{t.mobileBar.book}</a>
 </nav>

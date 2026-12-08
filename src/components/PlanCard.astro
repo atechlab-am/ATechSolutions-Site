@@ -12,9 +12,10 @@ interface Props {
   placeholderMark: string;
   placeholderText: string;
   href: string;
+  external?: boolean;
   linkLabel: string;
 }
-const { name, highlighted = false, badge, fromLabel, price, unit, inclusions, includesAll = null, placeholderMark, placeholderText, href, linkLabel } = Astro.props;
+const { name, highlighted = false, badge, fromLabel, price, unit, inclusions, includesAll = null, placeholderMark, placeholderText, href, linkLabel, external = false } = Astro.props;
 ---
 
 <article class={`card relative flex h-full flex-col ${highlighted ? 'border-2 border-accent shadow-md' : ''}`}>
@@ -35,5 +36,5 @@ const { name, highlighted = false, badge, fromLabel, price, unit, inclusions, in
       <p><span class="placeholder-mark">{placeholderMark}</span> {placeholderText}</p>
     )}
   </div>
-  <p class="mt-6"><a href={href} class={`btn w-full ${highlighted ? 'btn-primary' : 'btn-secondary'}`}>{linkLabel}</a></p>
+  <p class="mt-6"><a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} class={`btn w-full ${highlighted ? 'btn-primary' : 'btn-secondary'}`}>{linkLabel}</a></p>
 </article>

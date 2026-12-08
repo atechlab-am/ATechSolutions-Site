@@ -9,7 +9,7 @@ export const townShared = {
   response: 'First response within 4 hours. On-site visit the next business day.',
   plansTitle: 'Plans',
   plansIntro: 'The same plans across my whole area, priced per user.',
-  formTitle: 'Book your office’s IT assessment',
+  formTitle: 'Write to me about your office',
   areaNote: 'Other towns I serve',
 } as const;
 

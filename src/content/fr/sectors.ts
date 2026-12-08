@@ -44,7 +44,7 @@ export const sectorPages = {
       intro: 'Chaque forfait est facturé par utilisateur. Pour un cabinet, le calcul est simple : le nombre de personnes qui ouvrent des dossiers clients.',
     },
     form: {
-      title: 'Réservez le bilan informatique de votre cabinet',
+      title: 'Écrivez-moi au sujet de votre cabinet',
       intro: 'Je viens à votre bureau, avant la prochaine saison. Remplissez le formulaire : je vous réponds personnellement.',
     },
   },
@@ -86,7 +86,7 @@ export const sectorPages = {
       intro: 'Dans une étude, tout le monde touche à des dossiers : associés, clercs, adjointes. Le prix par utilisateur suit simplement la taille de votre équipe.',
     },
     form: {
-      title: 'Réservez le bilan informatique de votre étude',
+      title: 'Écrivez-moi au sujet de votre étude',
       intro: 'Je viens à votre bureau pour faire le tour des accès, des courriels et des dossiers. Je vous réponds personnellement.',
     },
   },
@@ -123,7 +123,7 @@ export const sectorPages = {
       intro: 'Avant de choisir un forfait, le bilan informatique gratuit me permet de voir ce qui est en place et de vous recommander quoi corriger en premier.',
     },
     form: {
-      title: 'Réservez le bilan informatique de votre cabinet',
+      title: 'Écrivez-moi au sujet de votre cabinet',
       intro: 'Je regarde ce qui est en place dans votre cabinet et je note mes recommandations. Remplissez le formulaire : je vous réponds personnellement.',
     },
   },
@@ -165,7 +165,7 @@ export const sectorPages = {
       intro: 'Les courtiers indépendants changent parfois d’agence : le prix par utilisateur suit simplement les gens qui travaillent avec vous.',
     },
     form: {
-      title: 'Réservez le bilan informatique de votre agence',
+      title: 'Écrivez-moi au sujet de votre agence',
       intro: 'Je passe en revue les appareils de vos courtiers, le courriel et les accès. Je vous réponds personnellement.',
     },
   },
@@ -207,7 +207,7 @@ export const sectorPages = {
       intro: 'Le prix est par utilisateur, qu’il travaille au bureau, à la maison ou dans la roulotte. Les postes puissants et le réseau de chantier se règlent pendant le bilan informatique.',
     },
     form: {
-      title: 'Réservez le bilan informatique de votre bureau',
+      title: 'Écrivez-moi au sujet de votre bureau',
       intro: 'Je passe au bureau, et au chantier si c’est utile. Je vous réponds personnellement.',
     },
   },

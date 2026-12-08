@@ -1,4 +1,5 @@
 ---
+import { booking, newTab } from '../lib/booking';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import { business } from '../data/business';
@@ -21,6 +22,7 @@ const navKeys: { key: RouteKey; label: string }[] = [
   { key: 'about', label: t.nav.about },
   { key: 'contact', label: t.nav.contact },
 ];
+const book = booking(locale);
 const items = navKeys.map((n) => ({ ...n, href: routeUrl(n.key, locale), active: routeUrl(n.key, locale) === current }));
 ---
 
@@ -48,7 +50,7 @@ const items = navKeys.map((n) => ({ ...n, href: routeUrl(n.key, locale), active:
     <div class="hidden items-center gap-5 xl:flex">
       <a href={switchHref} lang={t.lang.switchToCode} hreflang={t.lang.switchToCode === 'en' ? 'en-CA' : 'fr-CA'} aria-label={t.lang.switchLabel} class="font-semibold text-ink">{t.lang.switchTo}</a>
       <a href={business.phoneHref} class="whitespace-nowrap font-semibold text-ink no-underline hover:underline">{business.phoneDisplay}</a>
-      <a href={routeUrl('assessment', locale)} class="btn btn-primary whitespace-nowrap">{t.cta.book}</a>
+      <a href={book.href} {...newTab(book.external)} class="btn btn-primary whitespace-nowrap">{t.cta.book}</a>
     </div>
 
     <button
@@ -73,6 +75,9 @@ const items = navKeys.map((n) => ({ ...n, href: routeUrl(n.key, locale), active:
             <a href={i.href} aria-current={i.active ? 'page' : undefined} class="block py-3 font-semibold text-ink no-underline aria-[current=page]:underline">{i.label}</a>
           </li>
         ))}
+        <li class="pt-4">
+          <a href={book.href} {...newTab(book.external)} class="btn btn-primary w-full">{t.cta.book}</a>
+        </li>
         <li class="pt-3">
           <a href={switchHref} lang={t.lang.switchToCode} hreflang={t.lang.switchToCode === 'en' ? 'en-CA' : 'fr-CA'} aria-label={t.lang.switchLabel} class="block py-2 font-semibold text-ink">{t.lang.switchTo}</a>
         </li>
