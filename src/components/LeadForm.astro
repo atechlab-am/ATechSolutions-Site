@@ -24,18 +24,29 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x0000000000000000
 const calendly = business.calendly[locale].assessment;
 const employeeChoices = bandIds;
 const employeeLabel = (v: string) => bandLabel(v, locale);
-const messages = { consent: f.errors.consent, send: f.errors.send.replace('{phone}', business.phoneDisplay), summary: f.errors.summary };
+const messages = { consent: f.errors.consent, send: f.errors.send.replace('{phone}', business.phoneDisplay), summary: f.errors.summary, required: f.errors.required, email: f.errors.email, employees: f.errors.employees, turnstile: f.errors.turnstile };
+// Worker mode: JSON to the existing form-handler Worker (fields clientType, service, message, turnstileToken). Labels for the message body.
+const worker = {
+  endpoint: business.formEndpoint,
+  service: short ? (locale === 'fr' ? 'Liste de vérification' : 'Checklist') : (locale === 'fr' ? 'Bilan informatique' : 'IT assessment'),
+  labels: locale === 'fr'
+    ? { firm: 'Entreprise', users: 'Utilisateurs', lang: 'Langue', source: 'Source', consent: 'Consentement : oui' }
+    : { firm: 'Company', users: 'Users', lang: 'Language', source: 'Source', consent: 'Consent: yes' },
+  bands: Object.fromEntries(bandIds.map((b) => [b, bandLabel(b, locale)])),
+  sectors: Object.fromEntries(sectors.map((s) => [s.id, s.name[locale]])),
+};
 ---
 
 <div data-lead-form-root>
   <form
     id={id}
     method="post"
-    action="/api/lead"
+    action={business.formEndpoint ?? '/api/lead'}
     novalidate
     data-lead-form
     data-messages={JSON.stringify(messages)}
     data-sending={f.sending}
+    data-worker={business.formEndpoint ? JSON.stringify(worker) : undefined}
     class="space-y-6"
   >
     <p id={`${id}-summary`} class="field-error hidden" role="alert" tabindex="-1" data-summary></p>
@@ -188,8 +199,57 @@ const messages = { consent: f.errors.consent, send: f.errors.send.replace('{phon
       button.disabled = true;
       button.textContent = form.dataset.sending ?? '';
       try {
-        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });
-        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; errors?: Record<string, string> };
+        const worker = form.dataset.worker ? (JSON.parse(form.dataset.worker) as Record<string, any>) : null;
+        const fd = new FormData(form);
+        const val = (k: string) => String(fd.get(k) ?? '').trim();
+        let res: Response;
+        if (worker) {
+          // The Worker validates nothing, so check here. A filled honeypot gets a fake success.
+          const errors: Record<string, string> = {};
+          if (!val('name')) errors.name = msg.required;
+          if (!val('firm')) errors.firm = msg.required;
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) errors.email = msg.email;
+          if (form.elements.namedItem('employees') && !worker.bands[val('employees')]) errors.employees = msg.employees;
+          const token = val('cf-turnstile-response');
+          if (!token) errors.turnstile = msg.turnstile;
+          if (Object.keys(errors).length) {
+            show(summary, msg.summary);
+            (flag(errors) ?? summary).focus();
+            return;
+          }
+          if (val('website')) {
+            res = new Response(JSON.stringify({ success: true }), { status: 200 });
+          } else {
+            const l = worker.labels;
+            const message = [
+              `${l.firm}: ${val('firm')}`,
+              worker.bands[val('employees')] ? `${l.users}: ${worker.bands[val('employees')]}` : '',
+              `${l.lang}: ${val('lang')}`,
+              `${l.source}: ${val('source')}`,
+              l.consent,
+              '',
+              val('message'),
+            ].filter((x, i) => x !== '' || i === 5).join('\n');
+            res = await fetch(worker.endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name: val('name'),
+                email: val('email'),
+                phone: val('phone'),
+                clientType: worker.sectors[val('sector')] ?? '',
+                service: worker.service,
+                message,
+                lang: val('lang'),
+                turnstileToken: token,
+              }),
+            });
+          }
+        } else {
+          res = await fetch(form.action, { method: 'POST', body: fd, headers: { accept: 'application/json' } });
+        }
+        const raw = (await res.json().catch(() => ({}))) as { ok?: boolean; success?: boolean; message?: string; errors?: Record<string, string> };
+        const data = { ...raw, ok: raw.ok ?? raw.success };
         if (data.ok) {
           form.classList.add('hidden');
           const thanks = root.querySelector<HTMLElement>('[data-thanks]');

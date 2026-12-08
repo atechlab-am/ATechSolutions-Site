@@ -10,3 +10,6 @@ dist/
 .astro/
 .dev.vars
 .env
+
+# Cloudflare Worker (form-handler) kept locally, not published to GitHub
+worker/

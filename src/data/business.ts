@@ -34,5 +34,7 @@ export const business = {
   googleRating: null as { value: number; count: number } | null,
   // Cloudflare Web Analytics token. Prefer the build variable PUBLIC_CF_ANALYTICS_TOKEN (see .dev.vars.example); this is the fallback. null = no snippet (Pages can also inject the beacon itself).
   cfAnalyticsToken: null as string | null,
+  // Lead form endpoint (2026-12-08): the existing Cloudflare Worker. null = the built-in Pages Function at /api/lead.
+  formEndpoint: 'https://form-handler.martins-anthony.workers.dev' as string | null,
   tetherUrl: 'https://tether.atechsolutions.org',
 } as const;
