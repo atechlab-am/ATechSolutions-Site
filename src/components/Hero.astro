@@ -1,0 +1,28 @@
+---
+
+interface Cta {
+  href: string;
+  label: string;
+  ariaLabel?: string;
+}
+interface Props {
+  h1: string;
+  lead: string;
+  primary: Cta;
+  secondary?: Cta;
+}
+const { h1, lead, primary, secondary } = Astro.props;
+---
+
+<section class="section">
+  <div class="container-page">
+    <div>
+      <h1 class="max-w-3xl">{h1}</h1>
+      <p class="mt-6 max-w-2xl text-lead">{lead}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href={primary.href} class="btn btn-primary">{primary.label}</a>
+        {secondary && <a href={secondary.href} class="btn btn-secondary" aria-label={secondary.ariaLabel}>{secondary.label}</a>}
+      </div>
+    </div>
+  </div>
+</section>

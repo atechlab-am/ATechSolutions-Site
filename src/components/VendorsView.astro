@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTASection from './CTASection.astro';
+import { business } from '../data/business';
+import { useUi, type Locale } from '../i18n';
+import { fill } from '../i18n/format';
+import { vendorsPage as frPage } from '../content/fr/vendors';
+import { vendorsPage as enPage } from '../content/en/vendors';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useUi(locale);
+const c = locale === 'fr' ? frPage : enPage;
+const mail = business.email ? `mailto:${business.email}` : business.phoneHref;
+---
+
+<BaseLayout title={c.title} description={c.description}>
+  <section class="section">
+    <div class="container-page">
+      <h1 class="max-w-3xl">{c.h1}</h1>
+      <p class="mt-6 max-w-2xl text-lead">{c.lead}</p>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container-page grid gap-8 md:grid-cols-2">
+      <div>
+        <h2>{c.coverage.title}</h2>
+        <p class="mt-4">{c.coverage.text}</p>
+      </div>
+      <div>
+        <h2>{c.track.title}</h2>
+        <p class="mt-4">{business.yearsExperience !== null ? fill(c.track.text, { years: business.yearsExperience }) : <span class="placeholder-mark">{t.placeholder}</span>}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="capabilities-title">
+    <div class="container-page">
+      <h2 id="capabilities-title">{c.capabilities.title}</h2>
+      <p class="mt-4 text-lead">{c.capabilities.intro}</p>
+      <ul class="mt-8 grid gap-6 md:grid-cols-2">
+        {c.capabilities.items.map((item) => (
+          <li class="card max-w-none">
+            <h3>{item.title}</h3>
+            <p class="mt-3">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="availability-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="availability-title">{c.availability.title}</h2>
+      <p class="mt-4">{c.availability.text}</p>
+    </div>
+  </section>
+
+  <CTASection id="cta-title" title={c.cta.title} text={c.cta.text} primary={{ href: mail, label: c.cta.button }} secondary={{ href: business.phoneHref, label: `${t.cta.callNumber} ${business.phoneDisplay}` }} />
+</BaseLayout>

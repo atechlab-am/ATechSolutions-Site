@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectorCard from './SectorCard.astro';
+import CTASection from './CTASection.astro';
+import { sectors } from '../data/sectors';
+import { useUi, routeUrl, sectorUrl, type Locale } from '../i18n';
+import { colon } from '../i18n/format';
+import { sectorsIndex as fr } from '../content/fr/sectors-index';
+import { sectorsIndex as en } from '../content/en/sectors-index';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useUi(locale);
+const c = locale === 'fr' ? fr : en;
+---
+
+<BaseLayout title={c.title} description={c.description}>
+  <section class="section">
+    <div class="container-page">
+      <h1 class="max-w-3xl">{c.h1}</h1>
+      <p class="mt-6 max-w-2xl text-lead">{c.lead}</p>
+      <h2 class="sr-only">{c.listTitle}</h2>
+      <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {sectors.map((s) => (
+          <li class="max-w-none">
+            <SectorCard icon={s.icon as any} name={s.name[locale]} text={s.painPoint[locale]} href={sectorUrl(s.slug[locale], locale)} linkLabel={c.linkLabel} sep={colon(locale)} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CTASection
+    id="cta-title"
+    title={c.cta.title}
+    text={c.cta.text}
+    primary={{ href: routeUrl('contact', locale), label: t.nav.contact }}
+  />
+</BaseLayout>

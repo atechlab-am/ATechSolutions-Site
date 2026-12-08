@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from './LeadForm.astro';
+import { assessment, detailedReview, detailedReviewTiers } from '../data/plans';
+import { useUi, type Locale } from '../i18n';
+import { fill, formatHoursRange } from '../i18n/format';
+import { assessmentPage as frPage } from '../content/fr/assessment';
+import { assessmentPage as enPage } from '../content/en/assessment';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useUi(locale);
+const c = locale === 'fr' ? frPage : enPage;
+const deliverables = assessment.deliverables[locale];
+const tiers = detailedReviewTiers(locale);
+---
+
+<BaseLayout title={c.title} description={c.description}>
+  <section class="section">
+    <div class="container-page">
+      <h1 class="max-w-3xl">{c.h1}</h1>
+      <p class="mt-6 max-w-2xl text-lead">{c.lead}</p>
+      <p class="mt-8"><a href={`#${c.form.id}`} class="btn btn-primary">{t.cta.book}</a></p>
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="offer-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="offer-title">{c.offer.title}</h2>
+      <p class="mt-4 text-lead">{c.offer.text}</p>
+      <p class="mt-6">
+        <strong>{c.offer.price}</strong> {c.offer.free}
+        <br />
+        <strong>{c.offer.duration}</strong> {assessment.durationHours !== null ? formatHoursRange(assessment.durationHours, locale) : null}
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="checks-title">
+    <div class="container-page">
+      <h2 id="checks-title">{c.checks.title}</h2>
+      <p class="mt-4 text-lead">{c.checks.intro}</p>
+      <ul class="mt-8 grid gap-4 md:grid-cols-2">
+        {c.checks.items.map((item) => <li class="card flex max-w-none gap-3"><span class="text-success" aria-hidden="true">✓</span><span>{item}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="deliverable-title">
+    <div class="container-page max-w-3xl">
+      <div>
+        <h2 id="deliverable-title">{c.deliverable.title}</h2>
+        <p class="mt-4 text-lead">{c.deliverable.intro}</p>
+        <ul class="mt-6 space-y-2">
+          {deliverables.map((item) => <li class="flex max-w-none gap-2"><span class="text-success" aria-hidden="true">✓</span><span>{item}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="paid-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="paid-title">{c.paid.title}</h2>
+      <p class="mt-4 text-lead">{c.paid.text}</p>
+      <table class="compare mt-8" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">{c.paid.usersLabel}</th>
+            <th scope="col" role="columnheader">{c.paid.priceLabel}</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {tiers.map((tier) => (
+            <tr role="row">
+              <th scope="row" role="rowheader">{tier.users}</th>
+              <td role="cell" data-label={c.paid.priceLabel}><strong>{tier.price}</strong></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="mt-6">{fill(c.paid.credit, { days: detailedReview.creditDays })}</p>
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="form-title" id={c.form.id}>
+    <div class="container-page max-w-3xl">
+      <h2 id="form-title">{c.form.title}</h2>
+      <p class="mt-4 text-lead">{c.form.intro}</p>
+      <div class="mt-8">
+        <LeadForm locale={locale} source="bilan-ti-page" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

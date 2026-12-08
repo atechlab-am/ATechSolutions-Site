@@ -1,0 +1,15 @@
+# Copy to .dev.vars for local testing (never commit .dev.vars). Production: set these in Cloudflare Pages > Settings > Variables and Secrets.
+
+# Cloudflare Turnstile secret. This value is Cloudflare's public "always passes" test secret.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# Resend (https://resend.com): API key and verified sender, for example: ATechSolutions <leads@atechsolutions.org>
+RESEND_API_KEY=
+LEAD_FROM_EMAIL=
+
+# Build-time (public) Turnstile site key, read by the form. Put it in .env for local builds, or in Pages build variables.
+# Leave unset locally to use Cloudflare's "always passes" test key.
+# PUBLIC_TURNSTILE_SITE_KEY=
+
+# Build-time (public) Cloudflare Web Analytics token (dashboard > Web Analytics). Leave unset to render no snippet.
+# PUBLIC_CF_ANALYTICS_TOKEN=

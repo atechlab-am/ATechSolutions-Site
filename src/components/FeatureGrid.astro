@@ -1,0 +1,35 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+interface Feature {
+  icon: IconName;
+  title: string;
+  text: string;
+}
+interface Props {
+  id: string;
+  title: string;
+  intro?: string;
+  features: Feature[];
+  tint?: boolean;
+  /** Tailwind columns at lg: 3 (default) or 2. */
+  columns?: 2 | 3;
+}
+const { id, title, intro, features, tint = false, columns = 3 } = Astro.props;
+---
+
+<section class={`section ${tint ? 'section-tint' : ''}`} aria-labelledby={id}>
+  <div class="container-page">
+    <h2 id={id} class="max-w-3xl">{title}</h2>
+    {intro && <p class="mt-4 text-lead">{intro}</p>}
+    <ul class={`mt-10 grid gap-6 sm:grid-cols-2 ${columns === 3 ? 'lg:grid-cols-3' : ''}`}>
+      {features.map((f) => (
+        <li class="card max-w-none">
+          <Icon name={f.icon} class="text-accent" size={28} />
+          <h3 class="mt-4">{f.title}</h3>
+          <p class="mt-2">{f.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

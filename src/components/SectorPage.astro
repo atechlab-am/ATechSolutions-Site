@@ -1,0 +1,74 @@
+---
+// One template for the five sector pages. Copy per sector: src/content/{fr,en}/sectors.ts (keyed by sector id).
+// Only the plan block and the form block are shared between sectors; everything else is sector copy.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlanGrid from './PlanGrid.astro';
+import Testimonials from './Testimonials.astro';
+import LeadForm from './LeadForm.astro';
+import Icon, { type IconName } from './Icon.astro';
+import { sectors } from '../data/sectors';
+import { testimonials } from '../data/testimonials';
+import { useUi, routeUrl, type Locale } from '../i18n';
+import { sectorPages as frPages, sectorShared as frShared } from '../content/fr/sectors';
+import { sectorPages as enPages, sectorShared as enShared } from '../content/en/sectors';
+
+interface Props {
+  locale: Locale;
+  sectorId: string;
+}
+const { locale, sectorId } = Astro.props;
+const t = useUi(locale);
+const sector = sectors.find((s) => s.id === sectorId)!;
+const c = (locale === 'fr' ? frPages : enPages)[sectorId as keyof typeof frPages];
+const shared = locale === 'fr' ? frShared : enShared;
+const stories = testimonials
+  .filter((x) => x.sectorId === sectorId)
+  .map((x) => ({ quote: x.quote[locale], author: x.author, role: x.role[locale], company: x.company }));
+---
+
+<BaseLayout title={c.title} description={c.description}>
+  <section class="section">
+    <div class="container-page">
+      <Icon name={sector.icon as IconName} class="text-accent" size={36} />
+      <h1 class="mt-4 max-w-3xl">{c.h1}</h1>
+      <p class="mt-6 max-w-2xl text-lead">{c.lead}</p>
+      <p class="mt-8"><a href="#formulaire" class="btn btn-primary">{t.cta.book}</a></p>
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="pains-title">
+    <div class="container-page">
+      <h2 id="pains-title">{c.pains.title}</h2>
+      <p class="mt-4 max-w-3xl text-lead">{c.pains.intro}</p>
+      <ol class="mt-10 grid gap-6 md:grid-cols-2">
+        {c.pains.items.map((item) => (
+          <li class="card max-w-none">
+            <h3>{item.title}</h3>
+            <p class="mt-3">{item.text}</p>
+            <p class="mt-4"><strong>{shared.answerLabel}</strong> {item.answer}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="plans-title">
+    <div class="container-page">
+      <h2 id="plans-title">{c.plans.title}</h2>
+      <p class="mt-4 max-w-3xl text-lead">{c.plans.intro}</p>
+      <PlanGrid locale={locale} />
+    </div>
+  </section>
+
+  <Testimonials id="story-title" title={shared.storyTitle} items={stories} />
+
+  <section class="section" aria-labelledby="form-title" id="formulaire">
+    <div class="container-page max-w-3xl">
+      <h2 id="form-title">{c.form.title}</h2>
+      <p class="mt-4 text-lead">{c.form.intro}</p>
+      <div class="mt-8">
+        <LeadForm locale={locale} source={`sector-${sectorId}`} sector={sectorId} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

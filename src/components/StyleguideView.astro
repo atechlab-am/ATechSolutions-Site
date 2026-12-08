@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { business } from '../data/business';
+import tokensCss from '../styles/tokens.css?raw';
+import { parseTokens, parsePairs, contrastRatio } from '../../scripts/contrast-lib.mjs';
+import type { Locale } from '../i18n';
+import { styleguide as fr } from '../content/fr/styleguide';
+import { styleguide as en } from '../content/en/styleguide';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = locale === 'fr' ? fr : en;
+const colours = parseTokens(tokensCss) as Record<string, string>;
+const pairs = (parsePairs(tokensCss) as { fg: string; bg: string; min: number }[]).map((p) => ({
+  ...p,
+  ratio: contrastRatio(colours[p.fg], colours[p.bg]),
+}));
+---
+
+<BaseLayout title={c.title} description={c.description} noindex>
+  <div class="section">
+    <div class="container-page space-y-16">
+      <header>
+        <h1>{c.h1}</h1>
+        <p class="mt-4 text-lead">{c.intro}</p>
+      </header>
+
+      <section aria-labelledby="sg-colours">
+        <h2 id="sg-colours">{c.colours}</h2>
+        <ul class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+          {Object.entries(colours).map(([name, hex]) => (
+            <li class="max-w-none">
+              <div class="h-16 rounded-md border border-line" style={`background:var(--${name})`} role="img" aria-label={`${name} ${hex}`}></div>
+              <p class="mt-2 text-small font-semibold">{name}</p>
+              <p class="text-small text-ink-muted">{hex}</p>
+            </li>
+          ))}
+        </ul>
+        <h3 class="mt-10">{c.contrast}</h3>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-left text-small">
+            <thead>
+              <tr class="border-b border-line-strong">
+                <th class="py-2 pr-4" scope="col">{c.fg}</th>
+                <th class="py-2 pr-4" scope="col">{c.bg}</th>
+                <th class="py-2" scope="col">WCAG</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pairs.map((p) => (
+                <tr class="border-b border-line">
+                  <td class="py-2 pr-4">{p.fg}</td>
+                  <td class="py-2 pr-4">{p.bg}</td>
+                  <td class="py-2">{p.ratio.toFixed(2)}:1 (min {p.min}:1)</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="sg-type">
+        <h2 id="sg-type">{c.type}</h2>
+        <div class="mt-6 space-y-4">
+          <p class="text-h1 font-semibold leading-tight">H1 Inter 600</p>
+          <p class="text-h2 font-semibold leading-tight">{c.h2Sample}</p>
+          <p class="text-h3 font-semibold leading-tight">{c.h3Sample}</p>
+          <p class="text-lead">{c.leadSample}</p>
+          <p>{c.typeSample} <a href="#sg-type">{c.link}</a>.</p>
+          <p class="text-small text-ink-muted">Small, 16 px / 15 px</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="sg-buttons">
+        <h2 id="sg-buttons">{c.buttons}</h2>
+        <div class="mt-6 flex flex-wrap gap-4">
+          <a href="#sg-buttons" class="btn btn-primary">{c.primary}</a>
+          <a href="#sg-buttons" class="btn btn-secondary">{c.secondary} {business.phoneDisplay}</a>
+        </div>
+        <div class="on-dark mt-6 rounded-lg p-6">
+          <p class="font-semibold">{c.onDark}</p>
+          <div class="mt-4 flex flex-wrap gap-4">
+            <a href="#sg-buttons" class="btn btn-primary">{c.primary}</a>
+            <a href="#sg-buttons" class="btn btn-secondary">{c.secondary} {business.phoneDisplay}</a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="sg-cards">
+        <h2 id="sg-cards">{c.cards}</h2>
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+          <article class="card">
+            <h3>{c.cardTitle}</h3>
+            <p class="mt-2">{c.cardText}</p>
+          </article>
+          <article class="card-tint">
+            <h3>{c.cardTint}</h3>
+            <p class="mt-2">{c.cardText}</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="sg-fields">
+        <h2 id="sg-fields">{c.fields}</h2>
+        <form class="mt-6 grid max-w-xl gap-6" onsubmit="return false">
+          <div>
+            <label class="field-label" for={`sg-name-${locale}`}>{c.name}</label>
+            <input class="field" id={`sg-name-${locale}`} name="name" type="text" autocomplete="name" />
+          </div>
+          <div>
+            <label class="field-label" for={`sg-email-${locale}`}>{c.email}</label>
+            <input class="field" id={`sg-email-${locale}`} name="email" type="email" autocomplete="email" aria-describedby={`sg-email-hint-${locale}`} />
+            <p class="field-hint" id={`sg-email-hint-${locale}`}>{c.emailHint}</p>
+          </div>
+          <div>
+            <label class="field-label" for={`sg-phone-${locale}`}>{c.phone}</label>
+            <input class="field" id={`sg-phone-${locale}`} name="phone" type="tel" autocomplete="tel" />
+          </div>
+          <div>
+            <label class="field-label" for={`sg-sector-${locale}`}>{c.sector}</label>
+            <select class="field" id={`sg-sector-${locale}`} name="sector">
+              {c.sectors.map((s) => <option>{s}</option>)}
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for={`sg-message-${locale}`}>{c.message}</label>
+            <textarea class="field" id={`sg-message-${locale}`} name="message" rows="4"></textarea>
+          </div>
+          <div class="flex items-start gap-3">
+            <input class="mt-1.5 size-5 accent-accent" id={`sg-consent-${locale}`} type="checkbox" />
+            <label for={`sg-consent-${locale}`}>{c.consent}</label>
+          </div>
+          <div>
+            <label class="field-label" for={`sg-error-${locale}`}>{c.errorLabel}</label>
+            <input class="field" id={`sg-error-${locale}`} type="email" value={c.errorValue} aria-invalid="true" aria-describedby={`sg-error-msg-${locale}`} />
+            <p class="field-error" id={`sg-error-msg-${locale}`}>{c.errorText}</p>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary">{c.send}</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

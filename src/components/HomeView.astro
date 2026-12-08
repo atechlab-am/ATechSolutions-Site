@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import ProofStrip from './ProofStrip.astro';
+import FeatureGrid from './FeatureGrid.astro';
+import SectorCard from './SectorCard.astro';
+import PlanCard from './PlanCard.astro';
+import Steps from './Steps.astro';
+import Testimonials from './Testimonials.astro';
+import ChecklistCta from './ChecklistCta.astro';
+import CTASection from './CTASection.astro';
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+import { plans, contract, hourlyRates, assessment } from '../data/plans';
+import { sectors } from '../data/sectors';
+import { testimonials } from '../data/testimonials';
+import { useUi, routeUrl, sectorUrl, type Locale } from '../i18n';
+import { formatPrice, fill, colon, formatHoursRange } from '../i18n/format';
+import { home as frHome } from '../content/fr/home';
+import { home as enHome } from '../content/en/home';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useUi(locale);
+const c = locale === 'fr' ? frHome : enHome;
+
+// Proof strip. Insurance and rating come from business.ts; the insurance item is left out while insurance is null.
+const proofItems = [
+  ...(business.yearsExperience !== null
+    ? [{ icon: 'badge-check' as const, text: fill(c.proof.years, { years: business.yearsExperience }) }]
+    : []),
+  { icon: 'languages' as const, text: c.proof.bilingual },
+  { icon: 'map-pin' as const, text: c.proof.onSite },
+  ...(business.googleRating
+    ? [{ icon: 'star' as const, text: fill(c.proof.rating, { value: business.googleRating.value, count: business.googleRating.count }) }]
+    : []),
+];
+
+const priceFmt = (n: number) => formatPrice(n, locale);
+const contractNote = fill(c.plans.contractNote, {
+  months: contract.minimumMonths,
+  days: contract.noticeDays,
+  onSite: priceFmt(hourlyRates.onSite),
+  remote: priceFmt(hourlyRates.remote),
+});
+const aboutText = fill(c.about.text, { years: business.yearsExperience ?? '' });
+const deliverables = assessment.deliverables[locale];
+---
+
+<BaseLayout title={c.title} description={c.description}>
+  <Hero
+    h1={c.h1}
+    lead={c.lead}
+    primary={{ href: routeUrl('assessment', locale), label: t.cta.book }}
+    secondary={{
+      href: business.phoneHref,
+      label: `${t.cta.callNumber} ${business.phoneDisplay}`,
+    }}
+  />
+
+  <ProofStrip label={c.proof.label} items={proofItems} />
+
+  <FeatureGrid id="pains-title" title={c.pains.title} features={c.pains.items as any} columns={2} />
+
+  <section class="section section-tint" aria-labelledby="sectors-title">
+    <div class="container-page">
+      <h2 id="sectors-title" class="max-w-3xl">{c.sectors.title}</h2>
+      <p class="mt-4 text-lead">{c.sectors.intro}</p>
+      <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {sectors.map((s) => (
+          <li class="max-w-none">
+            <SectorCard
+              icon={s.icon as any}
+              name={s.name[locale]}
+              text={s.painPoint[locale]}
+              href={sectorUrl(s.slug[locale], locale)}
+              linkLabel={c.sectors.linkLabel}
+              sep={colon(locale)}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="plans-title">
+    <div class="container-page">
+      <h2 id="plans-title" class="max-w-3xl">{c.plans.title}</h2>
+      <p class="mt-4 text-lead">{c.plans.intro}</p>
+      <ul class="mt-12 grid gap-8 lg:grid-cols-3">
+        {plans.map((p) => (
+          <li class="max-w-none">
+            <PlanCard
+              name={p.name[locale]}
+              highlighted={p.highlighted}
+              badge={c.plans.badge}
+              fromLabel={c.plans.from}
+              price={priceFmt(p.pricePerUserMonth)}
+              unit={c.plans.unit}
+              inclusions={p.shortInclusions ? [...p.shortInclusions[locale]] : null}
+              includesAll={p.includesAll?.[locale] ?? null}
+              placeholderMark={t.placeholder}
+              placeholderText={c.plans.placeholderText}
+              href={routeUrl('plans', locale)}
+              linkLabel={`${c.plans.linkLabel}${colon(locale)}${p.name[locale]}`}
+            />
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8 text-small text-ink-muted">{contractNote}</p>
+      <p class="mt-4 font-semibold"><a href={routeUrl('plans', locale)}>{c.plans.allPlans}</a></p>
+    </div>
+  </section>
+
+  <Steps id="steps-title" title={c.steps.title} intro={c.steps.intro} steps={[...c.steps.items]} tint />
+
+  <FeatureGrid id="covers-title" title={c.covers.title} intro={c.covers.intro} features={c.covers.items as any} />
+
+  <section class="section section-tint" aria-labelledby="about-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="about-title">{c.about.title}</h2>
+      <p class="mt-4 text-lead">{aboutText}</p>
+      <p class="mt-6 font-semibold"><a href={routeUrl('about', locale)}>{c.about.linkLabel}</a></p>
+    </div>
+  </section>
+
+  <Testimonials
+    id="testimonials-title"
+    title={c.testimonials.title}
+    items={testimonials.map((x) => ({ quote: x.quote[locale], author: x.author, role: x.role[locale], company: x.company }))}
+  />
+
+  <CTASection
+    id="cta-title"
+    title={c.cta.title}
+    text={c.cta.text}
+    items={[...deliverables]}
+    primary={{ href: routeUrl('assessment', locale), label: c.cta.book }}
+  >
+    <p slot="note" class="mt-6 text-small">
+      {c.cta.price} {c.cta.free}
+      <br />
+      {c.cta.duration} {assessment.durationHours !== null ? formatHoursRange(assessment.durationHours, locale) : null}
+    </p>
+    <ChecklistCta locale={locale} title={c.cta.checklist.title} text={c.cta.checklist.text} dark />
+  </CTASection>
+</BaseLayout>

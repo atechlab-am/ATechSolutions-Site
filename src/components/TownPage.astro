@@ -1,0 +1,98 @@
+---
+// One template for the town pages (/region/<slug>, /en/area/<slug>). Copy per town: src/content/{fr,en}/towns.ts,
+// keyed by TownPage id. Data (travel time, local detail, which towns share the page): src/data/towns.ts.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlanGrid from './PlanGrid.astro';
+import SectorCard from './SectorCard.astro';
+import LeadForm from './LeadForm.astro';
+import Icon, { type IconName } from './Icon.astro';
+import { sectors } from '../data/sectors';
+import { towns, townPages } from '../data/towns';
+import { useUi, sectorUrl, townUrl, type Locale } from '../i18n';
+import { fill, colon } from '../i18n/format';
+import { townPages as frPages, townShared as frShared } from '../content/fr/towns';
+import { townPages as enPages, townShared as enShared } from '../content/en/towns';
+
+interface Props {
+  locale: Locale;
+  pageId: string;
+}
+const { locale, pageId } = Astro.props;
+const t = useUi(locale);
+const page = townPages.find((p) => p.id === pageId)!;
+const c = (locale === 'fr' ? frPages : enPages)[pageId as keyof typeof frPages];
+const shared = locale === 'fr' ? frShared : enShared;
+const travel = fill(c.travel, { min: page.travel.min, max: page.travel.max });
+const otherPages = townPages.filter((p) => p.id !== pageId);
+const nameOfPage = (id: string) => towns.filter((x) => x.pageId === id).map((x) => x.name).join(locale === 'fr' ? ' et ' : ' and ');
+---
+
+<BaseLayout title={c.title} description={c.description}>
+  <section class="section">
+    <div class="container-page">
+      <Icon name="map-pin" class="text-accent" size={36} />
+      <h1 class="mt-4 max-w-3xl">{c.h1}</h1>
+      <p class="mt-6 max-w-2xl text-lead">{c.opening}</p>
+      {page.localDetail ? <p class="mt-4 max-w-2xl">{page.localDetail[locale]}</p> : <Fragment set:html={'<!-- TODO: local detail (a client type, a street or a landmark from Anthony) for ' + nameOfPage(pageId) + ' -->'} />}
+      <p class="mt-8"><a href="#formulaire" class="btn btn-primary">{t.cta.book}</a></p>
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="travel-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="travel-title">{shared.travelTitle}</h2>
+      <p class="mt-4 text-lead">{travel}</p>
+      <p class="mt-4">{shared.response}</p>
+      <Fragment set:html={'<!-- TODO: travel times are Claude estimates from Sainte-Marthe-sur-le-Lac (2026-12-08): confirm with Anthony. Also confirm whether the 4-hour response and next-business-day visit apply outside business hours, and the travel-fee policy (none is stated here). -->'} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sectors-title">
+    <div class="container-page">
+      <h2 id="sectors-title">{shared.sectorsTitle}</h2>
+      <p class="mt-4 max-w-3xl text-lead">{shared.sectorsIntro}</p>
+      <Fragment set:html={'<!-- TODO: say which of the five sectors are most common in ' + nameOfPage(pageId) + ' once Anthony confirms; no prevalence is claimed here. -->'} />
+      <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {sectors.map((s) => (
+          <li class="max-w-none">
+            <SectorCard
+              icon={s.icon as IconName}
+              name={s.name[locale]}
+              text={s.painPoint[locale]}
+              href={sectorUrl(s.slug[locale], locale)}
+              linkLabel={shared.sectorLinkLabel}
+              sep={colon(locale)}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="plans-title">
+    <div class="container-page">
+      <h2 id="plans-title">{shared.plansTitle}</h2>
+      <p class="mt-4 max-w-3xl text-lead">{shared.plansIntro}</p>
+      <PlanGrid locale={locale} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="form-title" id="formulaire">
+    <div class="container-page max-w-3xl">
+      <h2 id="form-title">{shared.formTitle}</h2>
+      <p class="mt-4 text-lead">{c.form}</p>
+      <div class="mt-8">
+        <LeadForm locale={locale} source={`town-${pageId}`} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="other-title">
+    <div class="container-page">
+      <h2 id="other-title" class="text-h3">{shared.areaNote}</h2>
+      <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+        {otherPages.map((p) => <li><a href={townUrl(p.slug[locale], locale)}>{nameOfPage(p.id)}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+// Three plan cards plus the contract note. Shared by sector pages and town pages.
+import PlanCard from './PlanCard.astro';
+import { plans, contract, hourlyRates } from '../data/plans';
+import { useUi, routeUrl, type Locale } from '../i18n';
+import { formatPrice, fill, colon } from '../i18n/format';
+import { home as frHome } from '../content/fr/home';
+import { home as enHome } from '../content/en/home';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useUi(locale);
+const planCopy = (locale === 'fr' ? frHome : enHome).plans;
+const priceFmt = (n: number) => formatPrice(n, locale);
+const contractNote = fill(planCopy.contractNote, {
+  months: contract.minimumMonths,
+  days: contract.noticeDays,
+  onSite: priceFmt(hourlyRates.onSite),
+  remote: priceFmt(hourlyRates.remote),
+});
+---
+
+<ul class="mt-12 grid gap-8 lg:grid-cols-3">
+  {plans.map((p) => (
+    <li class="max-w-none">
+      <PlanCard
+        name={p.name[locale]}
+        highlighted={p.highlighted}
+        badge={planCopy.badge}
+        fromLabel={planCopy.from}
+        price={priceFmt(p.pricePerUserMonth)}
+        unit={planCopy.unit}
+        inclusions={p.shortInclusions ? [...p.shortInclusions[locale]] : null}
+        includesAll={p.includesAll?.[locale] ?? null}
+        placeholderMark={t.placeholder}
+        placeholderText={planCopy.placeholderText}
+        href={routeUrl('plans', locale)}
+        linkLabel={`${planCopy.linkLabel}${colon(locale)}${p.name[locale]}`}
+      />
+    </li>
+  ))}
+</ul>
+<p class="mt-8 text-small text-ink-muted">{contractNote}</p>

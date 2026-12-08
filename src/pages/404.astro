@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useUi, routeUrl } from '../i18n';
+import { business } from '../data/business';
+
+const locale = 'fr';
+const t = useUi(locale);
+---
+
+<BaseLayout title={t.notFound.title} description={t.notFound.description} noindex>
+  <section class="section">
+    <div class="container-page">
+      <h1 class="max-w-3xl">{t.notFound.h1}</h1>
+      <p class="mt-6 max-w-2xl text-lead">{t.notFound.text}</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a class="btn btn-primary" href={routeUrl('home', locale)}>{t.notFound.home}</a>
+        <a class="btn btn-secondary" href={routeUrl('plans', locale)}>{t.notFound.plans}</a>
+        <a class="btn btn-secondary" href={business.phoneHref}>{t.cta.callNumber} {business.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

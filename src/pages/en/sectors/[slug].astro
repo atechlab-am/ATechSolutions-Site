@@ -1,0 +1,11 @@
+---
+import SectorPage from '../../../components/SectorPage.astro';
+import { sectors } from '../../../data/sectors';
+
+export function getStaticPaths() {
+  return sectors.map((s) => ({ params: { slug: s.slug.en }, props: { sectorId: s.id } }));
+}
+const { sectorId } = Astro.props;
+---
+
+<SectorPage locale="en" sectorId={sectorId} />
