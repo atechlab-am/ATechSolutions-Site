@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { business } from '../data/business';
+import { contract, hourlyRates } from '../data/plans';
+import { routeUrl, type Locale } from '../i18n';
+import { formatPrice, fill } from '../i18n/format';
+import { privacyPage as frPrivacy, termsPage as frTerms } from '../content/fr/legal';
+import { privacyPage as enPrivacy, termsPage as enTerms } from '../content/en/legal';
+
+interface Props {
+  locale: Locale;
+  kind: 'privacy' | 'terms';
+}
+const { locale, kind } = Astro.props;
+const pages = { fr: { privacy: frPrivacy, terms: frTerms }, en: { privacy: enPrivacy, terms: enTerms } };
+const c = pages[locale][kind];
+const values = {
+  email: business.email ?? '',
+  phone: business.phoneDisplay,
+  onSite: formatPrice(hourlyRates.onSite, locale),
+  remote: formatPrice(hourlyRates.remote, locale),
+  months: contract.minimumMonths,
+  days: contract.noticeDays,
+};
+const f = (text: string) => fill(text, values);
+const other = kind === 'privacy' ? 'terms' : 'privacy';
+const otherLabel = { fr: { privacy: 'Politique de confidentialité', terms: 'Conditions de service' }, en: { privacy: 'Privacy policy', terms: 'Terms of service' } }[locale][other];
+---
+
+<!-- À faire valider par un juriste. -->
+<!--
+  TODO (Anthony, to confirm before launch; carried over from the May 2026 texts unless noted):
+  - Retention of 3 years; 15 % handling fee on hardware; 2 % monthly late fee; 14-day payment term; 15/30-minute billing increments;
+    24-hour cancellation with 1-hour charge; 60 days' notice for plan price changes; courts of Laval or Montreal.
+  - Dropped: the old "unused included hours do not carry over" (plans.md has no included hours) and the generic "30 days' notice for price changes" (conflicted with 60 days for plans).
+  - Privacy contact is now info@ (old text used amartins@). Provider locations (Calendly, Resend, Cloudflare) are stated as "may be outside Quebec, including outside Canada": verify.
+  - Sole proprietorship wording (no NEQ is shown: removed from the site 2026-12-08).
+-->
+<BaseLayout title={c.title} description={c.description}>
+  <section class="section">
+    <div class="container-page max-w-3xl">
+      <h1>{c.h1}</h1>
+      <p class="mt-6 text-lead">{c.lead}</p>
+      <p class="mt-4 text-small text-ink-muted">{c.updated}</p>
+
+      {c.sections.map((s) => (
+        <section class="mt-10" aria-labelledby={`${kind}-${s.id}`}>
+          <h2 id={`${kind}-${s.id}`}>{s.title}</h2>
+          {s.paragraphs?.map((p) => <p class="mt-4">{f(p)}</p>)}
+          {s.items && <ul class="mt-3 list-disc space-y-1 pl-6">{s.items.map((item) => <li>{item}</li>)}</ul>}
+          {s.after && <p class="mt-4">{f(s.after)}</p>}
+        </section>
+      ))}
+
+      <p class="mt-12 text-small text-ink-muted">{c.disclaimer}</p>
+      <p class="mt-4"><a href={routeUrl(other, locale)}>{otherLabel}</a></p>
+    </div>
+  </section>
+</BaseLayout>

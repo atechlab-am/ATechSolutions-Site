@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from './LeadForm.astro';
+import { business } from '../data/business';
+import { useUi, routeUrl, type Locale } from '../i18n';
+import { contactPage as frPage } from '../content/fr/contact';
+import { contactPage as enPage } from '../content/en/contact';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useUi(locale);
+const c = locale === 'fr' ? frPage : enPage;
+const hours = business.hours?.[locale] ?? null;
+---
+
+<BaseLayout title={c.title} description={c.description}>
+  <section class="section">
+    <div class="container-page">
+      <h1 class="max-w-3xl">{c.h1}</h1>
+      <p class="mt-6 max-w-2xl text-lead">{c.lead}</p>
+    </div>
+  </section>
+
+  <section class="section pt-0" aria-labelledby="form-title">
+    <div class="container-page grid gap-12 lg:grid-cols-[3fr_2fr]">
+      <div>
+        <h2 id="form-title">{c.form.title}</h2>
+        <p class="mt-4 text-lead">{c.form.intro}</p>
+        <div class="mt-8">
+          <LeadForm locale={locale} source="contact" />
+        </div>
+      </div>
+      <aside aria-labelledby="details-title">
+        <h2 id="details-title">{c.details.title}</h2>
+        <dl class="mt-6 space-y-4">
+          <div>
+            <dt class="font-semibold">{c.details.phone}</dt>
+            <dd><a href={business.phoneHref}>{business.phoneDisplay}</a></dd>
+          </div>
+          <div>
+            <dt class="font-semibold">{c.details.email}</dt>
+            <dd>{business.email ? <a href={`mailto:${business.email}`}>{business.email}</a> : <span class="placeholder-mark">{t.placeholder}</span>}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold">{c.details.hours}</dt>
+            <dd>{hours ?? <span class="placeholder-mark">{t.placeholder}</span>}</dd>
+          </div>
+          {business.showAddress !== false && (
+            <div>
+              <dt class="font-semibold">{c.details.address}</dt>
+              <dd>{business.showAddress === true && business.address ? business.address : <span class="placeholder-mark">{t.placeholder}</span>}</dd>
+            </div>
+          )}
+        </dl>
+        <p class="mt-8"><a href={routeUrl('support', locale)}>{c.existingClient}</a></p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

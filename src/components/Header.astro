@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { business } from '../data/business';
+import { useUi, routeUrl, twinUrl, normalizePath, type Locale, type RouteKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  pathname: string;
+}
+const { locale, pathname } = Astro.props;
+const t = useUi(locale);
+const other: Locale = locale === 'fr' ? 'en' : 'fr';
+const switchHref = twinUrl(pathname, other) ?? routeUrl('home', other);
+const current = normalizePath(pathname);
+
+const navKeys: { key: RouteKey; label: string }[] = [
+  { key: 'plans', label: t.nav.plans },
+  { key: 'services', label: t.nav.services },
+  { key: 'sectors', label: t.nav.sectors },
+  { key: 'about', label: t.nav.about },
+  { key: 'contact', label: t.nav.contact },
+];
+const items = navKeys.map((n) => ({ ...n, href: routeUrl(n.key, locale), active: routeUrl(n.key, locale) === current }));
+---
+
+<header class="border-b border-line bg-white">
+  <div class="container-page flex items-center justify-between gap-4 py-3">
+    <a href={routeUrl('home', locale)} class="shrink-0" aria-label={t.homeLink}>
+      <Image src={logo} alt={t.logoAlt} width={96} height={64} loading="eager" class="h-12 w-auto" />
+    </a>
+
+    <nav aria-label={t.nav.label} class="hidden xl:block">
+      <ul class="flex items-center gap-6">
+        {items.map((i) => (
+          <li>
+            <a
+              href={i.href}
+              aria-current={i.active ? 'page' : undefined}
+              class="font-semibold text-ink no-underline hover:underline aria-[current=page]:underline"
+              >{i.label}</a
+            >
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-5 xl:flex">
+      <a href={switchHref} lang={t.lang.switchToCode} hreflang={t.lang.switchToCode === 'en' ? 'en-CA' : 'fr-CA'} aria-label={t.lang.switchLabel} class="font-semibold text-ink">{t.lang.switchTo}</a>
+      <a href={business.phoneHref} class="whitespace-nowrap font-semibold text-ink no-underline hover:underline">{business.phoneDisplay}</a>
+      <a href={routeUrl('assessment', locale)} class="btn btn-primary whitespace-nowrap">{t.cta.book}</a>
+    </div>
+
+    <button
+      type="button"
+      id="menu-button"
+      class="btn btn-secondary xl:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-open={t.menu.open}
+      data-close={t.menu.close}
+    >
+      <span id="menu-button-label">{t.menu.label}</span>
+      <span class="sr-only" id="menu-button-sr">{t.menu.open}</span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" hidden class="border-t border-line bg-white xl:hidden">
+    <nav aria-label={t.nav.label} class="container-page py-4">
+      <ul class="flex flex-col">
+        {items.map((i) => (
+          <li class="border-b border-line last:border-0">
+            <a href={i.href} aria-current={i.active ? 'page' : undefined} class="block py-3 font-semibold text-ink no-underline aria-[current=page]:underline">{i.label}</a>
+          </li>
+        ))}
+        <li class="pt-3">
+          <a href={switchHref} lang={t.lang.switchToCode} hreflang={t.lang.switchToCode === 'en' ? 'en-CA' : 'fr-CA'} aria-label={t.lang.switchLabel} class="block py-2 font-semibold text-ink">{t.lang.switchTo}</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Mobile menu toggle. The only client JavaScript on the page (< 1 KB).
+  const button = document.getElementById('menu-button');
+  const menu = document.getElementById('mobile-menu');
+  const srLabel = document.getElementById('menu-button-sr');
+  if (button && menu) {
+    const set = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      if (srLabel) srLabel.textContent = open ? button.dataset.close ?? '' : button.dataset.open ?? '';
+    };
+    button.addEventListener('click', () => set(menu.hidden));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        set(false);
+        button.focus();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,26 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+interface Item {
+  icon: IconName;
+  text: string;
+  /** Visible PLACEHOLDER marker text when the fact is not confirmed yet. */
+  placeholder?: string;
+}
+interface Props {
+  label: string;
+  items: Item[];
+}
+const { label, items } = Astro.props;
+---
+
+<section aria-label={label} class="border-y border-line bg-tint">
+  <ul class="container-page grid gap-x-6 gap-y-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
+    {items.map((item) => (
+      <li class="flex max-w-none items-center gap-3 font-semibold">
+        <Icon name={item.icon} class="shrink-0 text-accent" />
+        <span>{item.text}{item.placeholder && <> <span class="placeholder-mark">{item.placeholder}</span></>}</span>
+      </li>
+    ))}
+  </ul>
+</section>

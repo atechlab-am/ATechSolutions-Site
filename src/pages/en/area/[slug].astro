@@ -1,0 +1,11 @@
+---
+import TownPage from '../../../components/TownPage.astro';
+import { townPages } from '../../../data/towns';
+
+export function getStaticPaths() {
+  return townPages.map((p) => ({ params: { slug: p.slug.en }, props: { pageId: p.id } }));
+}
+const { pageId } = Astro.props;
+---
+
+<TownPage locale="en" pageId={pageId} />

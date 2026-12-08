@@ -1,0 +1,106 @@
+---
+import '../styles/global.css';
+import tokensCss from '../styles/tokens.css?raw';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { useUi, localeFromPath, normalizePath, twinUrl, type Locale } from '../i18n';
+import { professionalService, breadcrumbList } from '../lib/schema';
+import { business } from '../data/business';
+
+// theme-color cannot read CSS variables: take the ink token from tokens.css at build time.
+const themeColor = tokensCss.match(/--ink:\s*(#[0-9a-fA-F]{3,8})/)?.[1] ?? '';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  ogImage?: string;
+  /** Extra JSON-LD objects for this page (ProfessionalService and BreadcrumbList are added here). */
+  jsonLd?: object[];
+}
+const { title, description, noindex = false, ogImage, jsonLd = [] } = Astro.props;
+
+const pathname = Astro.url.pathname;
+const locale: Locale = localeFromPath(pathname);
+const t = useUi(locale);
+const other: Locale = locale === 'fr' ? 'en' : 'fr';
+
+const site = Astro.site ?? new URL('https://www.atechsolutions.org');
+const canonical = new URL(normalizePath(pathname), site).href;
+const frPath = twinUrl(pathname, 'fr');
+const enPath = twinUrl(pathname, 'en');
+const abs = (p: string) => new URL(p, site).href;
+const otherPath = other === 'fr' ? frPath : enPath;
+const image = abs(ogImage ?? `/og-${locale}.png`);
+const isHome = normalizePath(pathname) === '/' || normalizePath(pathname) === '/en/';
+const brandSuffix = / \| ATechSolutions$/;
+const schemas = [
+  professionalService(locale),
+  ...(isHome || noindex ? [] : [breadcrumbList(locale, title.replace(brandSuffix, ''), canonical)]),
+  ...jsonLd,
+];
+const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN || business.cfAnalyticsToken;
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    {frPath && enPath && (
+      <>
+        <link rel="alternate" hreflang="fr-CA" href={abs(frPath)} />
+        <link rel="alternate" hreflang="en-CA" href={abs(enPath)} />
+        <link rel="alternate" hreflang="x-default" href={abs(frPath)} />
+      </>
+    )}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={t.ogLocale} />
+    {otherPath && <meta property="og:locale:alternate" content={useUi(other).ogLocale} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.seo.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={t.seo.ogAlt} />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={themeColor} />
+    {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="pb-20 xl:pb-0">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-3 focus:font-semibold focus:text-white focus:no-underline"
+      >{t.skipLink}</a
+    >
+    <Header locale={locale} pathname={pathname} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <MobileBar locale={locale} />
+    {analyticsToken && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsToken })}></script>
+    )}
+  </body>
+</html>

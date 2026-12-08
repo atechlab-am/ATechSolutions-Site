@@ -1,0 +1,21 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  icon: IconName;
+  name: string;
+  text: string;
+  href: string;
+  linkLabel: string;
+  /** Separator between the link label and the name in the hidden text, from colon(locale). */
+  sep?: string;
+}
+const { icon, name, text, href, linkLabel, sep = ': ' } = Astro.props;
+---
+
+<article class="card flex h-full flex-col">
+  <Icon name={icon} class="text-accent" size={28} />
+  <h3 class="mt-4">{name}</h3>
+  <p class="mt-2 grow">{text}</p>
+  <p class="mt-4 font-semibold"><a href={href}>{linkLabel}<span class="sr-only">{sep}{name}</span></a></p>
+</article>

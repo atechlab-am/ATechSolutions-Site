@@ -3,6 +3,8 @@
 Bilingual (French first) marketing site for ATechSolutions, a one-person managed IT services (MSP) company owned by Anthony Martins in Sainte-Marthe-sur-le-Lac, Quebec. Domain: www.atechsolutions.org. Hosting: Cloudflare Pages.
 
 ## Always
+- Positioning rule (2026-12-08): Anthony is a systems administrator, not a security firm. Describe what he does (setup, maintenance, monitoring, patching, checked backups, written recommendations). Never promise results. Never use "cybersecurity" / "cybersécurité", "garanti", "conforme à la Loi 25" or "expert en cybersécurité". check:context fails on them.
+- No legal responsibility rule (2026-12-08): Law 25 is not a service. No Law 25 help, records, hourly work or compliance claims anywhere (plans, comparison table, services, assessment, FAQ, pain points). Only allowed: the one referral line (Services "Je vous dirige vers" column and the FAQ) and Anthony's own privacy policy and privacy officer notice. Insurance questionnaires: "I explain the technical questions; you answer and sign." check:context bans Law 25 / Loi 25, conforme, compliant, registre Loi 25 outside those places.
 - Read every file imported below before you start a task.
 - The files in docs/context/ are the source of truth for positioning, plans, language, brand and tech. If code and these files disagree, stop and ask me which is right. Never silently pick one.
 - When your change alters anything these files describe (a price, a page, a colour, a rule, a dependency, a decision), update the matching file in the same commit and add one line to docs/context/decisions.md (date, what changed, why).
@@ -15,7 +17,7 @@ Bilingual (French first) marketing site for ATechSolutions, a one-person managed
 
 ## Commands
 - npm run dev / npm run build / npm run preview
-- npm run check:context (banned words, FR/EN page parity, price consistency)
+- npm run check:context (banned words, FR/EN page parity, price consistency, hard-coded prices/phone, palette contrast)
 - /sync-context (Claude command: compare the site with docs/context and fix drift)
 
 ## Context files

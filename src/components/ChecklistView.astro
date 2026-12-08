@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from './LeadForm.astro';
+import { business } from '../data/business';
+import { useUi, routeUrl, type Locale } from '../i18n';
+import { checklistPage as frPage } from '../content/fr/checklist';
+import { checklistPage as enPage } from '../content/en/checklist';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useUi(locale);
+const c = locale === 'fr' ? frPage : enPage;
+const s = c.sheet;
+---
+
+<BaseLayout title={c.title} description={c.description}>
+  <section class="section no-print" id="gate" aria-labelledby="gate-title">
+    <div class="container-page max-w-3xl">
+      <h1>{c.h1}</h1>
+      <p class="mt-6 text-lead">{c.lead}</p>
+      <h2 id="gate-title" class="mt-12">{c.gate.title}</h2>
+      <p class="mt-4">{c.gate.intro}</p>
+      <div class="mt-8" id={c.gate.id}>
+        <LeadForm locale={locale} source="checklist" id="checklist-form" variant="checklist" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Shown after the form succeeds (soft gate: the text is in the page, the form is the exchange). Prints as one page. -->
+  <section class="section" id="checklist-sheet" aria-labelledby="sheet-title" tabindex="-1" hidden>
+    <div class="container-page max-w-3xl">
+      <p class="no-print font-semibold text-success">{c.actions.unlockedTitle}</p>
+      <div class="sheet">
+        <h2 id="sheet-title">{s.title}</h2>
+        <p class="sheet-sub">{s.subtitle}</p>
+        <h3>{s.insuranceTitle}</h3>
+        <ul class="sheet-list">
+          {s.insurance.map((item) => (
+            <li><label><input type="checkbox" /><span>{item}</span></label></li>
+          ))}
+        </ul>
+        <p class="sheet-foot">{s.disclaimer}</p>
+        <p class="sheet-foot">
+          {s.printedBy} {business.name}, {business.owner}. {s.contactLead} {business.phoneDisplay}.
+          {business.email && <> {business.email}</>}
+        </p>
+      </div>
+      <div class="no-print mt-8 flex flex-wrap items-center gap-4">
+        <button type="button" class="btn btn-primary" data-print>{c.actions.print}</button>
+        <p class="text-small text-ink-muted">{c.actions.printHint}</p>
+      </div>
+      <p class="no-print mt-8"><a href={routeUrl('assessment', locale)} class="btn btn-secondary">{t.cta.book}</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const gate = document.getElementById('gate');
+  const sheet = document.getElementById('checklist-sheet');
+  document.addEventListener('lead-success', () => {
+    if (!sheet) return;
+    gate?.setAttribute('hidden', '');
+    sheet.removeAttribute('hidden');
+    sheet.focus();
+    sheet.scrollIntoView();
+  });
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>
+
+<style is:global>
+  .sheet h2 { font-size: 1.5rem; }
+  .sheet h3 { margin-top: 1.25rem; font-size: 1.15rem; }
+  .sheet-sub { margin-top: 0.25rem; color: var(--ink-muted); }
+  .sheet-list { margin-top: 0.5rem; display: grid; gap: 0.5rem; }
+  .sheet-list li { max-width: none; }
+  .sheet-list label { display: flex; gap: 0.75rem; align-items: flex-start; }
+  .sheet-list input { margin-top: 0.4rem; width: 1.15rem; height: 1.15rem; flex-shrink: 0; accent-color: var(--accent); }
+  .sheet-foot { margin-top: 1rem; font-size: 0.9rem; color: var(--ink-muted); max-width: none; }
+
+  @media print {
+    @page { margin: 12mm; }
+    header, footer, body > nav, body > a:first-child, .no-print { display: none !important; }
+    body { padding-bottom: 0 !important; font-size: 10pt; line-height: 1.35; color: var(--ink); background: var(--white); }
+    #checklist-sheet { padding: 0 !important; }
+    #checklist-sheet[hidden] { display: none !important; }
+    #checklist-sheet .container-page { max-width: none; padding: 0; }
+    .sheet h2 { font-size: 15pt; }
+    .sheet h3 { margin-top: 8pt; font-size: 11.5pt; }
+    .sheet-list { gap: 3pt; }
+    .sheet-list input { margin-top: 2pt; width: 10pt; height: 10pt; }
+    .sheet-foot { margin-top: 8pt; font-size: 8.5pt; color: var(--ink); }
+  }
+</style>

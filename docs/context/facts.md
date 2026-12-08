@@ -1,12 +1,16 @@
 # Confirmed facts (Anthony fills these in)
 - Owner: Anthony Martins. Phone: 514 826-5351.
-- Business email: PLACEHOLDER
-- NEQ: PLACEHOLDER
-- Hours: PLACEHOLDER
-- Show street address? PLACEHOLDER (yes/no and address)
-- Years of experience: PLACEHOLDER (old site says 8)
-- Certifications: PLACEHOLDER
-- Insurance (type and amount, if shown): PLACEHOLDER
-- Calendly URLs (FR and EN): assessment PLACEHOLDER; remote session PLACEHOLDER; on-site visit PLACEHOLDER
-- Google Business Profile URL: PLACEHOLDER. LinkedIn: PLACEHOLDER
-- Keep a home-support page? PLACEHOLDER (yes/no)
+- Business email: info@atechsolutions.org (confirmed 2026-12-08)
+- NEQ: not shown on the site (decided 2026-12-08). Add it to the footer and terms only if Anthony gives it.
+- Hours (changed 2026-12-08): business hours Monday to Friday, 8 h to 17 h. After-hours emergencies by phone, billed per the plan. No 7-day or 24-hour claim.
+- Show street address? No (confirmed 2026-12-08): home office, no business premises. Never publish an address; town only
+- Years of experience: 8 (confirmed 2026-12-08)
+- Certifications: not shown on the site for now (decided 2026-12-08). Add a line to the About page only when Anthony gives real ones.
+- Insurance: not shown on the site (decided 2026-12-08). No insurance claim anywhere; add one only if Anthony gives type and amount.
+- Calendly URLs (FR and EN): assessment https://calendly.com/amartins-atechsolutions/assessment (confirmed 2026-12-08, same for FR and EN); remote session: same link as the assessment (2026-12-08); on-site visit PLACEHOLDER
+- Google Business Profile URL: https://share.google/XnifYDMEuqGcN5rcF (confirmed 2026-12-08, a share link). LinkedIn: PLACEHOLDER
+- Keep a home-support page? Yes (confirmed 2026-12-08)
+- Remote support: offered, by appointment only (confirmed 2026-12-08). Clients book a session with the same Calendly link as the assessment; there is no self-serve remote tool or link on the site. AnyDesk (and Action1) are used by Anthony during the session only.
+- Urgent phone line: same number as the main line (confirmed 2026-12-08)
+- Response time: first response within 4 hours, on-site visit next business day (2026-12-08; business hours or not: to confirm). Backup if Anthony is away: someone else covers and he stays reachable by phone. Data and backups: stored where the client wants (on site reviewed on site, off site options reviewed together).
+- The old site said "fully insured"; not carried over (see Insurance above).

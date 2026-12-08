@@ -1,0 +1,32 @@
+---
+// Renders nothing (no heading, no section) when the list is empty.
+interface Item {
+  quote: string;
+  author: string;
+  role: string;
+  company?: string;
+}
+interface Props {
+  id: string;
+  title: string;
+  items: Item[];
+}
+const { id, title, items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="section" aria-labelledby={id}>
+    <div class="container-page">
+      <h2 id={id}>{title}</h2>
+      <ul class="mt-10 grid gap-6 md:grid-cols-2">
+        {items.map((item) => (
+          <li class="card max-w-none">
+            <blockquote><p>{item.quote}</p></blockquote>
+            <p class="mt-4 text-small font-semibold">{item.author}</p>
+            <p class="text-small text-ink-muted">{item.role}{item.company && `, ${item.company}`}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

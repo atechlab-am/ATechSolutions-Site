@@ -1,0 +1,54 @@
+---
+// Lucide icons (line style). Add a name to the map before using it in data or copy.
+import Activity from '@lucide/astro/icons/activity';
+import Calculator from '@lucide/astro/icons/calculator';
+import ChartColumn from '@lucide/astro/icons/chart-column';
+import FileText from '@lucide/astro/icons/file-text';
+import HardDrive from '@lucide/astro/icons/hard-drive';
+import HardHat from '@lucide/astro/icons/hard-hat';
+import Headset from '@lucide/astro/icons/headset';
+import House from '@lucide/astro/icons/house';
+import Languages from '@lucide/astro/icons/languages';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Scale from '@lucide/astro/icons/scale';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import BadgeCheck from '@lucide/astro/icons/badge-check';
+import Clock from '@lucide/astro/icons/clock';
+import Lock from '@lucide/astro/icons/lock';
+import Download from '@lucide/astro/icons/download';
+import Star from '@lucide/astro/icons/star';
+import Phone from '@lucide/astro/icons/phone';
+
+const icons = {
+  activity: Activity,
+  calculator: Calculator,
+  'chart-column': ChartColumn,
+  'file-text': FileText,
+  'hard-drive': HardDrive,
+  'hard-hat': HardHat,
+  headset: Headset,
+  house: House,
+  languages: Languages,
+  'map-pin': MapPin,
+  scale: Scale,
+  'shield-check': ShieldCheck,
+  'badge-check': BadgeCheck,
+  clock: Clock,
+  lock: Lock,
+  download: Download,
+  star: Star,
+  phone: Phone,
+} as const;
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+  class?: string;
+  size?: number;
+}
+const { name, class: className = '', size = 24 } = Astro.props;
+const Component = icons[name];
+---
+
+<Component class={className} size={size} aria-hidden="true" focusable="false" />

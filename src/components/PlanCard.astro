@@ -1,0 +1,39 @@
+---
+interface Props {
+  name: string;
+  highlighted?: boolean;
+  badge?: string;
+  fromLabel: string;
+  price: string;
+  unit: string;
+  inclusions: string[] | null;
+  /** "Everything in the plan below, plus:" */
+  includesAll?: string | null;
+  placeholderMark: string;
+  placeholderText: string;
+  href: string;
+  linkLabel: string;
+}
+const { name, highlighted = false, badge, fromLabel, price, unit, inclusions, includesAll = null, placeholderMark, placeholderText, href, linkLabel } = Astro.props;
+---
+
+<article class={`card relative flex h-full flex-col ${highlighted ? 'border-2 border-accent shadow-md' : ''}`}>
+  {highlighted && badge && (
+    <p class="absolute -top-3.5 left-6 rounded-full bg-accent px-3 py-0.5 text-small font-semibold text-white">{badge}</p>
+  )}
+  <h3>{name}</h3>
+  <p class="mt-4 text-small text-ink-muted">{fromLabel}</p>
+  <p class="text-h2 font-semibold leading-tight">{price}</p>
+  <p class="text-small text-ink-muted">{unit}</p>
+  <div class="mt-6 grow">
+    {includesAll && inclusions && <p class="mb-3 font-semibold">{includesAll}</p>}
+    {inclusions ? (
+      <ul class="space-y-2">
+        {inclusions.map((item) => <li class="flex max-w-none gap-2"><span class="text-success" aria-hidden="true">✓</span><span>{item}</span></li>)}
+      </ul>
+    ) : (
+      <p><span class="placeholder-mark">{placeholderMark}</span> {placeholderText}</p>
+    )}
+  </div>
+  <p class="mt-6"><a href={href} class={`btn w-full ${highlighted ? 'btn-primary' : 'btn-secondary'}`}>{linkLabel}</a></p>
+</article>

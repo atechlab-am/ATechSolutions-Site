@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTASection from './CTASection.astro';
+import { business } from '../data/business';
+import { faq } from '../data/faq';
+import { plans, contract, hourlyRates, planRates, assessment, detailedReview } from '../data/plans';
+import { useUi, routeUrl, type Locale } from '../i18n';
+import { formatPrice, fill, formatHoursRange } from '../i18n/format';
+import { faqPage as frPage } from '../content/fr/faq';
+import { faqPage as enPage } from '../content/en/faq';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useUi(locale);
+const c = locale === 'fr' ? frPage : enPage;
+const price = (id: string) => formatPrice(plans.find((p) => p.id === id)!.pricePerUserMonth, locale);
+const values = {
+  essentiel: price('essentiel'),
+  pro: price('pro'),
+  complet: price('complet'),
+  onSite: formatPrice(hourlyRates.onSite, locale),
+  remote: formatPrice(hourlyRates.remote, locale),
+  onSiteHour: formatPrice(planRates.onSiteHour, locale),
+  questionnaireHour: formatPrice(planRates.questionnaireHour, locale),
+  creditDays: detailedReview.creditDays,
+  deviceMonth: formatPrice(planRates.deviceMonth, locale),
+  phone: business.phoneDisplay,
+  hours: business.hours?.[locale] ?? '',
+  duration: assessment.durationHours ? formatHoursRange(assessment.durationHours, locale) : '',
+  months: contract.minimumMonths,
+  days: contract.noticeDays,
+};
+const items = faq.map((item) => ({
+  id: item.id,
+  q: item.question[locale],
+  a: item.answer ? fill(item.answer[locale], values) : null,
+}));
+// FAQPage JSON-LD: answered questions only.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.filter((i) => i.a).map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+};
+---
+
+<BaseLayout title={c.title} description={c.description} jsonLd={[jsonLd]}>
+  <section class="section">
+    <div class="container-page">
+      <h1 class="max-w-3xl">{c.h1}</h1>
+      <p class="mt-6 max-w-2xl text-lead">{c.lead}</p>
+      <div class="mt-8 max-w-3xl divide-y divide-line border-y border-line">
+        {items.map((item) => (
+          <details class="group py-4" id={item.id}>
+            <summary class="cursor-pointer font-semibold">{item.q}</summary>
+            {item.a
+              ? <p class="mt-3">{item.a}</p>
+              : <p class="mt-3"><span class="placeholder-mark">{t.placeholder}</span> {c.pending}</p>}
+            {item.id === 'home-users' && business.homeSupport === true && <p class="mt-3"><a href={routeUrl('homeSupport', locale)}>{c.homeLink}</a></p>}
+          </details>
+        ))}
+      </div>
+      <p class="mt-8"><a href={routeUrl('contact', locale)}>{c.contactLink}</a></p>
+    </div>
+  </section>
+
+  <CTASection
+    id="cta-title"
+    title={c.cta.title}
+    text={c.cta.text}
+    primary={{ href: routeUrl('assessment', locale), label: t.cta.book }}
+  />
+
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+// Card that leads to the gated checklist page. dark: for use inside an .on-dark band.
+import Icon from './Icon.astro';
+import { useUi, routeUrl, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  text: string;
+  dark?: boolean;
+}
+const { locale, title, text, dark = false } = Astro.props;
+const t = useUi(locale);
+---
+
+<div class={dark ? 'rounded-lg border border-white/30 p-6' : 'card max-w-none'}>
+  <Icon name="download" size={28} class={dark ? 'text-accent-on-dark' : 'text-accent'} />
+  <h3 class="mt-4">{title}</h3>
+  <p class="mt-2">{text}</p>
+  <p class="mt-6"><a href={routeUrl('checklist', locale)} class="btn btn-secondary">{t.form.checklistSendLabel}</a></p>
+</div>

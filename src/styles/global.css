@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Tailwind reads every design value from tokens.css. */
+@theme inline {
+  --color-white: var(--white);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-on-dark: var(--accent-on-dark);
+  --color-tint: var(--tint);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --font-sans: var(--font-sans);
+  --text-small: var(--fs-small);
+  --text-body: var(--fs-body);
+  --text-lead: var(--fs-lead);
+  --text-h3: var(--fs-h3);
+  --text-h2: var(--fs-h2);
+  --text-h1: var(--fs-h1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--ink);
+    background: var(--white);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    flex: 1;
+  }
+  h1, h2, h3 {
+    font-weight: 600;
+    line-height: var(--lh-heading);
+    letter-spacing: -0.01em;
+  }
+  h1 { font-size: var(--fs-h1); }
+  h2 { font-size: var(--fs-h2); }
+  h3 { font-size: var(--fs-h3); }
+  p, li { max-width: var(--measure); }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--accent-strong); }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible { outline-color: var(--accent-on-dark); }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
+  .section { @apply py-14 md:py-20; }
+  .section-tint { @apply bg-tint; }
+  .on-dark { @apply bg-ink text-white; }
+  .on-dark a { color: var(--accent-on-dark); }
+  .on-dark a:hover { color: var(--white); }
+
+  /* Buttons: min 44px target, say what they do. */
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border-2 px-5 py-2.5 font-semibold no-underline transition-colors;
+  }
+  .btn-primary { @apply border-accent bg-accent text-white; }
+  .btn-primary:hover { @apply border-accent-strong bg-accent-strong text-white; }
+  .btn-secondary { @apply border-accent bg-white text-accent; }
+  .btn-secondary:hover { @apply bg-tint text-accent-strong; }
+  .on-dark .btn-primary { @apply border-white bg-white text-ink; }
+  .on-dark .btn-primary:hover { @apply border-tint bg-tint text-ink; }
+  .on-dark .btn-secondary { @apply border-white bg-transparent text-white; }
+  .on-dark .btn-secondary:hover { @apply bg-white text-ink; }
+
+  .card { @apply rounded-lg border border-line bg-white p-6; }
+  .card-tint { @apply rounded-lg bg-tint p-6; }
+
+  .field-label { @apply mb-1.5 block font-semibold; }
+  .field-hint { @apply mt-1.5 text-small text-ink-muted; }
+  .field-error { @apply mt-1.5 text-small font-semibold text-danger; }
+  .field {
+    @apply block min-h-11 w-full rounded-md border-2 border-line-strong bg-white px-3.5 py-2.5 text-ink;
+  }
+  .field[aria-invalid='true'] { @apply border-danger; }
+
+  .placeholder-mark {
+    @apply inline-block rounded bg-ink px-1.5 py-0.5 text-small font-semibold tracking-wide text-white;
+  }
+}
+
+/* Comparison and coverage tables (PlansView, CoverageTable). Stacks on mobile. */
+  table.compare { width: 100%; border-collapse: collapse; background: var(--white); }
+  table.compare th,
+  table.compare td { padding: 0.9rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  table.compare thead th { border-bottom: 2px solid var(--border-strong); }
+  table.compare td { text-align: center; }
+  table.compare thead th:not(:first-child) { text-align: center; }
+  @media (max-width: 767px) {
+    /* Stacked cards: each row becomes a card, each cell shows its plan name. */
+    table.compare, table.compare tbody, table.compare tr, table.compare th, table.compare td { display: block; }
+    table.compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    table.compare tr { margin-bottom: 1rem; border: 1px solid var(--border); border-radius: 0.5rem; }
+    table.compare th[scope='row'] { border-bottom: 1px solid var(--border); background: var(--tint); font-weight: 600; }
+    table.compare td { display: flex; justify-content: space-between; gap: 1rem; text-align: right; border-bottom: 1px solid var(--border); }
+    table.compare td:last-child { border-bottom: 0; }
+    table.compare td::before { content: attr(data-label); font-weight: 600; text-align: left; }
+  }

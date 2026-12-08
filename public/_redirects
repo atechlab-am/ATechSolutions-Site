@@ -1,0 +1,55 @@
+# 301 redirects from the old static site (docs/context/old-site-inventory.md). Map recorded in docs/context/tech.md.
+# Each old URL is listed with and without .html. Same-path pages (/faq, /contact) only need the .html form.
+
+/health-check /bilan-ti 301
+/health-check.html /bilan-ti 301
+/booking /bilan-ti 301
+/booking.html /bilan-ti 301
+/about /a-propos 301
+/about.html /a-propos 301
+/faq.html /faq 301
+/local /region/saint-eustache 301
+/local.html /region/saint-eustache 301
+/contact.html /contact 301
+/industries-law-firms /secteurs/notaires-avocats 301
+/industries-law-firms.html /secteurs/notaires-avocats 301
+/industries-accounting /secteurs/comptables 301
+/industries-accounting.html /secteurs/comptables 301
+/industries-clinics / 301
+/industries-clinics.html / 301
+/residential /particuliers 301
+/residential.html /particuliers 301
+/field-service /fournisseurs 301
+/field-service.html /fournisseurs 301
+/apps https://tether.atechsolutions.org 301
+/apps.html https://tether.atechsolutions.org 301
+/privacy /confidentialite 301
+/privacy.html /confidentialite 301
+/terms /conditions 301
+/terms.html /conditions 301
+/thanks / 301
+/thanks.html / 301
+/it-support-sainte-marthe-sur-le-lac /region/sainte-marthe-sur-le-lac 301
+/it-support-sainte-marthe-sur-le-lac.html /region/sainte-marthe-sur-le-lac 301
+/it-support-saint-eustache /region/saint-eustache 301
+/it-support-saint-eustache.html /region/saint-eustache 301
+/it-support-deux-montagnes /region/deux-montagnes 301
+/it-support-deux-montagnes.html /region/deux-montagnes 301
+/it-support-sainte-joseph-du-lac /region/saint-joseph-du-lac 301
+/it-support-sainte-joseph-du-lac.html /region/saint-joseph-du-lac 301
+/it-support-mirabel /region/mirabel 301
+/it-support-mirabel.html /region/mirabel 301
+/it-support-boisbriand /region/boisbriand 301
+/it-support-boisbriand.html /region/boisbriand 301
+/it-support-rosemere / 301
+/it-support-rosemere.html / 301
+# Cyber insurance page removed 2026-12-08
+/assurance-cyber /services 301
+/assurance-cyber.html /services 301
+/en/cyber-insurance /en/services 301
+/en/cyber-insurance.html /en/services 301
+/cyber-insurance /en/services 301
+/cyber-insurance.html /en/services 301
+/en/assurance-cyber /en/services 301
+/en/assurance-cyber.html /en/services 301
+/index.html / 301

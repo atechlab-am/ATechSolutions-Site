@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlanCard from './PlanCard.astro';
+import CTASection from './CTASection.astro';
+import { plans, contract, hourlyRates, planRates, addOn, comparison } from '../data/plans';
+import { useUi, routeUrl, type Locale } from '../i18n';
+import { formatPrice, fill } from '../i18n/format';
+import { planServices } from '../lib/schema';
+import { plansPage as frPage } from '../content/fr/plans';
+import { plansPage as enPage } from '../content/en/plans';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useUi(locale);
+const c = locale === 'fr' ? frPage : enPage;
+const price = (n: number) => formatPrice(n, locale);
+
+// Every number comes from src/data/plans.ts.
+const values: Record<string, string | number> = {
+  months: contract.minimumMonths,
+  days: contract.noticeDays,
+  onSite: price(hourlyRates.onSite),
+  remote: price(hourlyRates.remote),
+  ...Object.fromEntries(plans.map((p) => [p.id, price(p.pricePerUserMonth)])),
+};
+
+const book = routeUrl('assessment', locale);
+const plansUrl = new URL(routeUrl('plans', locale), Astro.site).href;
+---
+
+<BaseLayout title={c.title} description={fill(c.description, values)} jsonLd={planServices(locale, plansUrl)}>
+  <section class="section">
+    <div class="container-page">
+      <h1 class="max-w-3xl">{c.h1}</h1>
+      <p class="mt-6 max-w-2xl text-lead">{c.lead}</p>
+      <h2 class="sr-only">{c.cardsTitle}</h2>
+      <ul class="mt-12 grid gap-8 lg:grid-cols-3">
+        {plans.map((p) => (
+          <li class="max-w-none">
+            <PlanCard
+              name={p.name[locale]}
+              highlighted={p.highlighted}
+              badge={c.badge}
+              fromLabel={c.from}
+              price={price(p.pricePerUserMonth)}
+              unit={c.unit}
+              inclusions={p.shortInclusions ? [...p.shortInclusions[locale]] : null}
+              includesAll={p.includesAll?.[locale] ?? null}
+              placeholderMark={t.placeholder}
+              placeholderText={c.placeholderText}
+              href={book}
+              linkLabel={t.cta.book}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="fits-title">
+    <div class="container-page">
+      <h2 id="fits-title">{c.fits.title}</h2>
+      <p class="mt-4 text-lead">{c.fits.intro}</p>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {plans.map((p) => (
+          <div class="card">
+            <h3>{p.name[locale]}</h3>
+            <p class="mt-3">{p.summary[locale]}</p>
+            <p class="mt-4"><strong>{c.fits.label}</strong> {p.fits[locale]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="compare-title">
+    <div class="container-page">
+      <h2 id="compare-title">{c.compare.title}</h2>
+      <div class="mt-8">
+        <table class="compare" role="table">
+          <caption class="sr-only">{c.compare.caption}</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader"><span class="sr-only">{c.compare.feature}</span></th>
+              {plans.map((p) => <th scope="col" role="columnheader">{p.name[locale]}{p.highlighted && <span class="block text-small font-normal text-ink-muted">{c.badge}</span>}</th>)}
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader">{c.compare.priceRow}</th>
+              {plans.map((p) => (
+                <td role="cell" data-label={p.name[locale]}>
+                  <span class="text-small text-ink-muted">{c.from}</span> <strong>{price(p.pricePerUserMonth)}</strong>
+                </td>
+              ))}
+            </tr>
+            {comparison.map((row) => (
+              <tr role="row">
+                <th scope="row" role="rowheader">{row.label[locale]}</th>
+                {plans.map((p) => {
+                  const cell = row.cells[p.id];
+                  return (
+                    <td role="cell" data-label={p.name[locale]}>
+                      {typeof cell === 'boolean' ? (
+                        cell ? (
+                          <><span class="text-success" aria-hidden="true">✓</span><span class="sr-only">{c.compare.included}</span></>
+                        ) : (
+                          <><span class="text-ink-muted" aria-hidden="true">—</span><span class="sr-only">{c.compare.notIncluded}</span></>
+                        )
+                      ) : (
+                        <span class="text-small">{cell[locale]}</span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="addon-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="addon-title">{c.addOn.title}</h2>
+      <p class="mt-4 text-lead">{c.addOn.text}</p>
+      <p class="mt-4"><strong>{c.addOn.priceLabel}</strong> {addOn.price !== null ? `${price(addOn.price)} ${c.addOn.unit}` : c.addOn.quoted}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="not-included-title">
+    <div class="container-page">
+      <h2 id="not-included-title">{c.notIncluded.title}</h2>
+      <p class="mt-4 text-lead">{c.notIncluded.intro}</p>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {plans.map((p) => (
+          <div class="card">
+            <h3>{p.name[locale]}</h3>
+            {p.notIncluded ? (
+              <ul class="mt-4 space-y-2">
+                {p.notIncluded[locale].map((item) => <li class="flex max-w-none gap-2"><span class="text-ink-muted" aria-hidden="true">—</span><span>{item}</span></li>)}
+              </ul>
+            ) : (
+              <p class="mt-4"><span class="placeholder-mark">{t.placeholder}</span> {c.notIncluded.placeholderText}</p>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="outside-title">
+    <div class="container-page grid gap-10 md:grid-cols-2">
+      <div>
+        <h2 id="outside-title">{c.outside.title}</h2>
+        <p class="mt-4 text-lead">{c.outside.intro}</p>
+        <dl class="mt-6 space-y-3">
+          <div class="flex flex-wrap items-baseline gap-x-3"><dt class="font-semibold">{c.outside.onSite}</dt><dd>{price(hourlyRates.onSite)} {c.outside.perHour}</dd></div>
+          <div class="flex flex-wrap items-baseline gap-x-3"><dt class="font-semibold">{c.outside.remote}</dt><dd>{price(hourlyRates.remote)} {c.outside.perHour}</dd></div>
+          <div class="flex flex-wrap items-baseline gap-x-3"><dt class="font-semibold">{c.outside.planOnSite}</dt><dd>{price(planRates.onSiteHour)} {c.outside.perHour}</dd></div>
+          <div class="flex flex-wrap items-baseline gap-x-3"><dt class="font-semibold">{c.outside.projects}</dt><dd>{price(planRates.projectHour)} {c.outside.perHour}</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2>{c.contract.title}</h2>
+        <p class="mt-4 text-lead">{fill(c.contract.text, values)}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container-page">
+      <h2 id="faq-title">{c.faq.title}</h2>
+      <div class="mt-8 max-w-3xl divide-y divide-line border-y border-line">
+        {c.faq.items.map((item) => (
+          <details class="group py-4">
+            <summary class="cursor-pointer font-semibold">{item.q}</summary>
+            <p class="mt-3">{fill(item.a, values)}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    id="cta-title"
+    title={c.cta.title}
+    text={c.cta.text}
+    primary={{ href: book, label: t.cta.book }}
+  />
+</BaseLayout>
