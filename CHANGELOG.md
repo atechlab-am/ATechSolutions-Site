@@ -5,6 +5,14 @@ All notable changes to this project are documented below, newest first.
 Versions prior to this file (1.0.0 through 2.1.0) were tagged in git history
 without recorded change notes and are not reconstructed here.
 
+## [4.18.0] - 2026-12-08
+
+### New logo and navy/blue theme
+
+- New SVG logo in header (light) and footer (dark); new favicons, apple-touch-icon, web manifest, theme-color #0B1F3A.
+- Colour tokens: ink #0B1F3A, accent #2563EB, hover #1D4ED8, accent on dark #60A5FA.
+- Old logo files removed; asset script no longer generates icons.
+
 ## [4.17.0] - 2026-12-08
 
 ### Law 25 removed as a service

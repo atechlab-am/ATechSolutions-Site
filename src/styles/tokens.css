@@ -43,11 +43,11 @@
 :root {
   /* Colours */
   --white: #ffffff;
-  --ink: #1e2a3a;
+  --ink: #0b1f3a;
   --ink-muted: #475569;
-  --accent: #0f766e;
-  --accent-strong: #0b5e58;
-  --accent-on-dark: #5eead4;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-on-dark: #60a5fa;
   --tint: #f1f5f9;
   --success: #15803d;
   --danger: #b91c1c;

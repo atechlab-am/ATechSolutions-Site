@@ -1,7 +1,6 @@
 ---
 import { booking, newTab } from '../lib/booking';
-import { Image } from 'astro:assets';
-import logo from '../assets/logo.png';
+import logo from '../assets/brand/logo-horizontal.svg';
 import { business } from '../data/business';
 import { useUi, routeUrl, twinUrl, normalizePath, type Locale, type RouteKey } from '../i18n';
 
@@ -29,7 +28,7 @@ const items = navKeys.map((n) => ({ ...n, href: routeUrl(n.key, locale), active:
 <header class="border-b border-line bg-white">
   <div class="container-page flex items-center justify-between gap-4 py-3">
     <a href={routeUrl('home', locale)} class="shrink-0" aria-label={t.homeLink}>
-      <Image src={logo} alt={t.logoAlt} width={96} height={64} loading="eager" class="h-12 w-auto" />
+      <img src={logo.src} alt={t.logoAlt} width="214" height="40" class="h-8 w-auto md:h-10" />
     </a>
 
     <nav aria-label={t.nav.label} class="hidden xl:block">

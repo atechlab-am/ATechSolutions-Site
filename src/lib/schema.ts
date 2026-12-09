@@ -9,7 +9,7 @@ import { useUi, routeUrl, type Locale } from '../i18n';
 
 const SITE = 'https://www.atechsolutions.org';
 export const orgId = `${SITE}/#organization`;
-export const logoUrl = `${SITE}/logo-512.png`;
+export const logoUrl = `${SITE}/icon-512.png`;
 
 /** Turns the tel: link from business.ts into the international dashed form. */
 function phoneIntl(href: string): string {

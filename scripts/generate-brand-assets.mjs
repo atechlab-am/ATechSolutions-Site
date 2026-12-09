@@ -1,4 +1,4 @@
-// npm run build:assets: regenerates the logo mark, favicons and the 1200x630 share images from the colours in
+// npm run build:assets: regenerates only the 1200x630 share images (still the old placeholder mark: to redo with the new logo) from the colours in
 // src/styles/tokens.css. Outputs go to public/ and are committed. Run it only when the tokens or the copy change.
 // Text is drawn with the system sans-serif (librsvg cannot read the self-hosted Inter woff2 files).
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -23,23 +23,8 @@ const mark = (size, radius) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox=
 <rect width="512" height="512" rx="${radius}" fill="${ink}"/>
 <path d="M136 392 L256 120 L376 392 M190 316 H322" fill="none" stroke="${accent}" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
-writeFileSync(pub('logo.svg'), mark(512, 96));
-writeFileSync(pub('favicon.svg'), mark(512, 96));
-
+// Logo and icons (favicon, apple-touch-icon, icon-192/512) are supplied files in public/ and src/assets/brand/ (2026-12-08): never generated here.
 const png = (svg, size) => sharp(Buffer.from(svg), { density: 384 }).resize(size, size).png().toBuffer();
-const full = mark(512, 0); // square corners for platforms that round the icon themselves
-writeFileSync(pub('logo-512.png'), await png(mark(512, 96), 512));
-writeFileSync(pub('icon-192.png'), await png(mark(512, 96), 192));
-writeFileSync(pub('icon-512.png'), await png(mark(512, 96), 512));
-writeFileSync(pub('apple-touch-icon.png'), await png(full, 180));
-
-// favicon.ico: one 48x48 PNG inside an ICO container.
-const ico48 = await png(mark(512, 96), 48);
-const header = Buffer.alloc(22);
-header.writeUInt16LE(0, 0); header.writeUInt16LE(1, 2); header.writeUInt16LE(1, 4);
-header.writeUInt8(48, 6); header.writeUInt8(48, 7); header.writeUInt16LE(1, 10); header.writeUInt16LE(32, 12);
-header.writeUInt32LE(ico48.length, 14); header.writeUInt32LE(22, 18);
-writeFileSync(pub('favicon.ico'), Buffer.concat([header, ico48]));
 
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /** Greedy wrap by character count (the font is wide, so keep lines short). */
@@ -66,4 +51,4 @@ ${sub.map((l, i) => `<text x="80" y="${300 + tag.length * 78 + 20 + i * 42}" fon
 }
 writeFileSync(pub('og-fr.png'), await sharp(Buffer.from(ogSvg(fr))).png().toBuffer());
 writeFileSync(pub('og-en.png'), await sharp(Buffer.from(ogSvg(en))).png().toBuffer());
-console.log('brand assets written to public/');
+console.log('share images written to public/');
